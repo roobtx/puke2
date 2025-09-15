@@ -1,0 +1,29 @@
+{
+  "dependencies": {
+    "playwright": "^1.55.0",
+    "puppeteer": "^24.17.1",
+    "socket.io-client": "^4.8.1"
+  },
+  "name": "puke2",
+  "version": "1.0.0",
+  "description": "",
+  "main": "authentic-ddz-test.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@gitlab.com/roober/pk.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://gitlab.com/roober/pk/issues"
+  },
+  "homepage": "https://gitlab.com/roober/pk#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.55.0"
+  }
+}

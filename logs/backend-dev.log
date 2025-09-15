@@ -1,0 +1,24 @@
+
+> card-game-backend@1.0.0 dev
+> next dev -p 3002
+
+   ▲ Next.js 14.0.0
+   - Local:        http://localhost:3002
+   - Environments: .env.local
+
+ ✓ Ready in 2.4s
+ ✓ Compiled /api/init-db/route in 330ms (164 modules)
+ ✓ Compiled /api/settings/update/route in 85ms (166 modules)
+更新设置失败: Error: connect ECONNREFUSED 182.92.190.110:3306
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17) {
+  errno: -4078,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '182.92.190.110',
+  port: 3306,
+  fatal: true
+}
+ ○ Compiling /page ...
+ ✓ Compiled /page in 1189ms (396 modules)
+[?25h

@@ -1,0 +1,6 @@
+#!/usr/bin/expect -f
+set timeout 300
+spawn ssh work@coma.pw15.com "bash /home/work/www/coma/scripts/simple_node_install.sh"
+expect "password:"
+send "T!T@n1130\r"
+expect eof

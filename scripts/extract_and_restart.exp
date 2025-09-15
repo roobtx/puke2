@@ -1,0 +1,47 @@
+#!/usr/bin/expect -f
+
+set timeout 300
+
+spawn ssh work@coma.pw15.com
+expect "password:"
+send "T!T@n1130\r"
+
+expect -re "work@.*:~\\\$"
+
+# Extract frontend build
+send "cd /home/work/www/coma/card-game-frontend\r"
+expect -re "work@.*:\\\$"
+send "rm -rf .next\r"
+expect -re "work@.*:\\\$"
+send "tar xzf /tmp/frontend-build.tar.gz\r"
+expect -re "work@.*:\\\$"
+
+# Extract backend build
+send "cd /home/work/www/coma/card-game-backend\r"
+expect -re "work@.*:\\\$"
+send "rm -rf .next\r"
+expect -re "work@.*:\\\$"
+send "tar xzf /tmp/backend-build.tar.gz\r"
+expect -re "work@.*:\\\$"
+
+# Restart PM2 services
+send "pm2 restart all\r"
+expect -re "work@.*:\\\$"
+
+send "pm2 ls\r"
+expect -re "work@.*:\\\$"
+
+# Test API
+send "sleep 5\r"
+expect -re "work@.*:\\\$"
+
+send "curl -I http://localhost:3401\r"
+expect -re "work@.*:\\\$"
+
+send "curl -I http://localhost:3402\r"
+expect -re "work@.*:\\\$"
+
+send "exit\r"
+expect eof
+
+puts "\nExtraction and restart complete!"

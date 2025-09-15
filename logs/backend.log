@@ -1,0 +1,13 @@
+
+> card-game-backend@1.0.0 dev
+> next dev -p 3002
+
+   ▲ Next.js 14.0.0
+   - Local:        http://localhost:3002
+   - Environments: .env.local
+
+ ✓ Ready in 2.5s
+ ✓ Compiled /api/settings/route in 429ms (163 modules)
+Ignoring invalid configuration option passed to Connection: acquireTimeout. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+Ignoring invalid configuration option passed to Connection: timeout. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+ ✓ Compiled /api/init-db/route in 120ms (164 modules)

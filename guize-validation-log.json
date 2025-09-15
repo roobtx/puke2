@@ -1,0 +1,519 @@
+{
+  "testResults": {
+    "规则4.1-目标牌4张": false,
+    "规则4.2-每人1张工具牌": false,
+    "规则5.3-新一轮触发": false,
+    "卡牌数量变化": false,
+    "游戏状态更新": false,
+    "发牌流程完整": false
+  },
+  "statistics": {
+    "initialCardCount": 0,
+    "maxCardCount": 0,
+    "minCardCount": 0,
+    "roundsDetected": 0,
+    "newRoundMessages": 0,
+    "aiSuccessfulCalculations": 0,
+    "targetCardChanges": 0,
+    "gameStateUpdates": 0,
+    "cardCountHistory": [
+      {
+        "time": 0,
+        "count": 0
+      },
+      {
+        "time": 1,
+        "count": 0
+      },
+      {
+        "time": 2,
+        "count": 0
+      },
+      {
+        "time": 3,
+        "count": 0
+      },
+      {
+        "time": 4,
+        "count": 0
+      },
+      {
+        "time": 5,
+        "count": 0
+      },
+      {
+        "time": 6,
+        "count": 0
+      },
+      {
+        "time": 7,
+        "count": 0
+      },
+      {
+        "time": 8,
+        "count": 0
+      },
+      {
+        "time": 9,
+        "count": 0
+      },
+      {
+        "time": 10,
+        "count": 0
+      },
+      {
+        "time": 11,
+        "count": 0
+      },
+      {
+        "time": 12,
+        "count": 0
+      },
+      {
+        "time": 13,
+        "count": 0
+      },
+      {
+        "time": 14,
+        "count": 0
+      },
+      {
+        "time": 15,
+        "count": 0
+      },
+      {
+        "time": 16,
+        "count": 0
+      },
+      {
+        "time": 17,
+        "count": 0
+      },
+      {
+        "time": 18,
+        "count": 0
+      },
+      {
+        "time": 19,
+        "count": 0
+      },
+      {
+        "time": 20,
+        "count": 0
+      },
+      {
+        "time": 21,
+        "count": 0
+      },
+      {
+        "time": 22,
+        "count": 0
+      },
+      {
+        "time": 23,
+        "count": 0
+      },
+      {
+        "time": 24,
+        "count": 0
+      },
+      {
+        "time": 25,
+        "count": 0
+      },
+      {
+        "time": 26,
+        "count": 0
+      },
+      {
+        "time": 27,
+        "count": 0
+      },
+      {
+        "time": 28,
+        "count": 0
+      },
+      {
+        "time": 29,
+        "count": 0
+      },
+      {
+        "time": 30,
+        "count": 0
+      },
+      {
+        "time": 31,
+        "count": 0
+      },
+      {
+        "time": 32,
+        "count": 0
+      },
+      {
+        "time": 33,
+        "count": 0
+      },
+      {
+        "time": 34,
+        "count": 0
+      },
+      {
+        "time": 35,
+        "count": 0
+      },
+      {
+        "time": 36,
+        "count": 0
+      },
+      {
+        "time": 37,
+        "count": 0
+      },
+      {
+        "time": 38,
+        "count": 0
+      },
+      {
+        "time": 39,
+        "count": 0
+      },
+      {
+        "time": 40,
+        "count": 0
+      },
+      {
+        "time": 41,
+        "count": 0
+      },
+      {
+        "time": 42,
+        "count": 0
+      },
+      {
+        "time": 43,
+        "count": 0
+      },
+      {
+        "time": 44,
+        "count": 0
+      },
+      {
+        "time": 45,
+        "count": 0
+      },
+      {
+        "time": 46,
+        "count": 0
+      },
+      {
+        "time": 47,
+        "count": 0
+      },
+      {
+        "time": 48,
+        "count": 0
+      },
+      {
+        "time": 49,
+        "count": 0
+      },
+      {
+        "time": 50,
+        "count": 0
+      },
+      {
+        "time": 51,
+        "count": 0
+      },
+      {
+        "time": 52,
+        "count": 0
+      },
+      {
+        "time": 53,
+        "count": 0
+      },
+      {
+        "time": 54,
+        "count": 0
+      },
+      {
+        "time": 55,
+        "count": 0
+      },
+      {
+        "time": 56,
+        "count": 0
+      },
+      {
+        "time": 57,
+        "count": 0
+      },
+      {
+        "time": 58,
+        "count": 0
+      },
+      {
+        "time": 59,
+        "count": 0
+      }
+    ],
+    "gameEvents": [
+      {
+        "time": 1756800524306,
+        "message": "%cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold"
+      },
+      {
+        "time": 1756800524407,
+        "message": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      },
+      {
+        "time": 1756800524426,
+        "message": "进行健康检查到: http://localhost:3002/api/init-db"
+      },
+      {
+        "time": 1756800524443,
+        "message": "健康检查响应状态: 200"
+      },
+      {
+        "time": 1756800524444,
+        "message": "健康检查响应数据: {success: true, message: 数据库初始化端点, usage: POST /api/init-db 来初始化数据库}"
+      },
+      {
+        "time": 1756800528342,
+        "message": "[LOBBY] Created user: {id: 8488, nickname: 玩家20}"
+      },
+      {
+        "time": 1756800528358,
+        "message": "[DEBUG] useGameSocket initializing, userId: 8488 nickname: 玩家20"
+      },
+      {
+        "time": 1756800528358,
+        "message": "[DEBUG] Creating new socket connection..."
+      },
+      {
+        "time": 1756800528361,
+        "message": "[DEBUG] Socket setup complete"
+      },
+      {
+        "time": 1756800528365,
+        "message": "[DEBUG] Socket connected successfully"
+      },
+      {
+        "time": 1756800540601,
+        "message": "[LOBBY] Creating room with user: {id: 8488, nickname: 玩家20}"
+      },
+      {
+        "time": 1756800540612,
+        "message": "[LOBBY] Room created successfully, switching to lobby view"
+      },
+      {
+        "time": 1756800545149,
+        "message": "[LOBBY] 开始添加虚拟对手 - 用户ID: 8488"
+      },
+      {
+        "time": 1756800545149,
+        "message": "[DEBUG] addBotPlayer called"
+      },
+      {
+        "time": 1756800545149,
+        "message": "[DEBUG] - socket exists: false"
+      },
+      {
+        "time": 1756800545149,
+        "message": "[DEBUG] - socket.connected: undefined"
+      },
+      {
+        "time": 1756800545149,
+        "message": "[DEBUG] - isConnected state: false"
+      },
+      {
+        "time": 1756800545150,
+        "message": "[DEBUG] - socketRef.current: true"
+      },
+      {
+        "time": 1756800545150,
+        "message": "[DEBUG] - socketRef connected: true"
+      },
+      {
+        "time": 1756800545150,
+        "message": "[DEBUG] - using activeSocket: true"
+      },
+      {
+        "time": 1756800545150,
+        "message": "[DEBUG] - activeSocket connected: true"
+      },
+      {
+        "time": 1756800545150,
+        "message": "[DEBUG] - Proceeding with bot addition..."
+      },
+      {
+        "time": 1756800545150,
+        "message": "[DEBUG] - Emitting add_bot_player event..."
+      },
+      {
+        "time": 1756800545169,
+        "message": "收到游戏状态更新: 2 个玩家"
+      },
+      {
+        "time": 1756800545169,
+        "message": "[DEBUG] - Received add_bot_player response: {success: true}"
+      },
+      {
+        "time": 1756800548699,
+        "message": "[LOBBY] 开始添加虚拟对手 - 用户ID: 8488"
+      },
+      {
+        "time": 1756800548700,
+        "message": "[DEBUG] addBotPlayer called"
+      },
+      {
+        "time": 1756800548700,
+        "message": "[DEBUG] - socket exists: true"
+      },
+      {
+        "time": 1756800548700,
+        "message": "[DEBUG] - socket.connected: true"
+      },
+      {
+        "time": 1756800548700,
+        "message": "[DEBUG] - isConnected state: true"
+      },
+      {
+        "time": 1756800548700,
+        "message": "[DEBUG] - socketRef.current: true"
+      },
+      {
+        "time": 1756800548700,
+        "message": "[DEBUG] - socketRef connected: true"
+      },
+      {
+        "time": 1756800548701,
+        "message": "[DEBUG] - using activeSocket: true"
+      },
+      {
+        "time": 1756800548701,
+        "message": "[DEBUG] - activeSocket connected: true"
+      },
+      {
+        "time": 1756800548701,
+        "message": "[DEBUG] - Proceeding with bot addition..."
+      },
+      {
+        "time": 1756800548701,
+        "message": "[DEBUG] - Emitting add_bot_player event..."
+      },
+      {
+        "time": 1756800548715,
+        "message": "收到游戏状态更新: 3 个玩家"
+      },
+      {
+        "time": 1756800548716,
+        "message": "[DEBUG] - Received add_bot_player response: {success: true}"
+      },
+      {
+        "time": 1756800552268,
+        "message": "[LOBBY] 开始添加虚拟对手 - 用户ID: 8488"
+      },
+      {
+        "time": 1756800552269,
+        "message": "[DEBUG] addBotPlayer called"
+      },
+      {
+        "time": 1756800552269,
+        "message": "[DEBUG] - socket exists: true"
+      },
+      {
+        "time": 1756800552269,
+        "message": "[DEBUG] - socket.connected: true"
+      },
+      {
+        "time": 1756800552269,
+        "message": "[DEBUG] - isConnected state: true"
+      },
+      {
+        "time": 1756800552269,
+        "message": "[DEBUG] - socketRef.current: true"
+      },
+      {
+        "time": 1756800552269,
+        "message": "[DEBUG] - socketRef connected: true"
+      },
+      {
+        "time": 1756800552269,
+        "message": "[DEBUG] - using activeSocket: true"
+      },
+      {
+        "time": 1756800552269,
+        "message": "[DEBUG] - activeSocket connected: true"
+      },
+      {
+        "time": 1756800552269,
+        "message": "[DEBUG] - Proceeding with bot addition..."
+      },
+      {
+        "time": 1756800552269,
+        "message": "[DEBUG] - Emitting add_bot_player event..."
+      },
+      {
+        "time": 1756800552284,
+        "message": "收到游戏状态更新: 4 个玩家"
+      },
+      {
+        "time": 1756800552284,
+        "message": "[DEBUG] - Received add_bot_player response: {success: true}"
+      },
+      {
+        "time": 1756800555808,
+        "message": "[LOBBY] 开始游戏 - 用户ID: 8488"
+      },
+      {
+        "time": 1756800555822,
+        "message": "[LOBBY] 收到卡牌发放，立即跳转到游戏页面: 9W4ILI"
+      },
+      {
+        "time": 1756800555871,
+        "message": "收到游戏状态更新: 4 个玩家"
+      },
+      {
+        "time": 1756800555987,
+        "message": "[Fast Refresh] rebuilding"
+      },
+      {
+        "time": 1756800557756,
+        "message": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      },
+      {
+        "time": 1756800557813,
+        "message": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      },
+      {
+        "time": 1756800557899,
+        "message": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      },
+      {
+        "time": 1756800558116,
+        "message": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      },
+      {
+        "time": 1756800558583,
+        "message": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      },
+      {
+        "time": 1756800559855,
+        "message": "%cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold"
+      },
+      {
+        "time": 1756800559899,
+        "message": "[HMR] connected"
+      }
+    ]
+  },
+  "finalCards": {
+    "total": 0,
+    "targetCards": 0,
+    "toolCards": 0,
+    "details": []
+  },
+  "timestamp": "2025-09-02T08:10:22.005Z"
+}

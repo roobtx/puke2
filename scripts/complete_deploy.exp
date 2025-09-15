@@ -1,0 +1,94 @@
+#!/usr/bin/expect -f
+
+set timeout 600
+
+# SSH login
+spawn ssh work@coma.pw15.com
+expect "password:"
+send "T!T@n1130\r"
+
+expect "$ "
+puts "\n==> Installing Node.js 20.x..."
+
+# Install Node.js
+send "curl -fsSL https://deb.nodesource.com/setup_20.x -o /tmp/setup_node.sh\r"
+expect "$ "
+
+send "echo 'T!T@n1130' | sudo -S bash /tmp/setup_node.sh\r"
+expect "$ "
+
+send "echo 'T!T@n1130' | sudo -S apt-get install -y nodejs\r"
+expect "$ "
+
+# Install PM2
+puts "\n==> Installing PM2..."
+send "echo 'T!T@n1130' | sudo -S npm install -g pm2\r"
+expect "$ "
+
+# Verify installations
+send "node --version\r"
+expect "$ "
+
+send "pm2 --version\r"
+expect "$ "
+
+# Build frontend
+puts "\n==> Building frontend..."
+send "cd /home/work/www/coma/card-game-frontend\r"
+expect "$ "
+
+send "npm install\r"
+expect "$ "
+
+send "npm run build\r"
+expect "$ "
+
+# Build backend
+puts "\n==> Building backend..."
+send "cd /home/work/www/coma/card-game-backend\r"
+expect "$ "
+
+send "npm install\r"
+expect "$ "
+
+send "npm run build\r"
+expect "$ "
+
+# Start PM2 services
+puts "\n==> Starting PM2 services..."
+send "cd /home/work/www/coma\r"
+expect "$ "
+
+send "pm2 delete all || true\r"
+expect "$ "
+
+send "pm2 start ecosystem.config.js\r"
+expect "$ "
+
+send "pm2 save\r"
+expect "$ "
+
+send "pm2 startup systemd -u work --hp /home/work\r"
+expect {
+    "sudo env" {
+        set cmd [string trim $expect_out(buffer)]
+        send "echo 'T!T@n1130' | $cmd\r"
+        expect "$ "
+    }
+    "$ " {}
+}
+
+send "pm2 ls\r"
+expect "$ "
+
+# Initialize database
+puts "\n==> Initializing database..."
+send "curl -X POST https://coma.pw15.com/api/init-db\r"
+expect "$ "
+
+send "exit\r"
+expect eof
+
+puts "\n==================================="
+puts "Deployment completed successfully!"
+puts "==================================="

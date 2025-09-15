@@ -1,0 +1,33 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run build:*)",
+      "Bash(curl:*)",
+      "Bash(sudo chown:*)",
+      "Bash(sudo ls:*)",
+      "Bash(sudo chmod:*)",
+      "Bash(npm install)",
+      "Bash(npm run dev:*)",
+      "Bash(sqlite3:*)",
+      "Bash(lsof:*)",
+      "Bash(./dev-stop.sh:*)",
+      "Bash(./dev-start.sh:*)",
+      "Bash(SERVER_HOST=coma.pw15.com SERVER_USER=work SERVER_PASS='T!T@n1130' bash scripts/remote_deploy_runner.sh)",
+      "Bash(ssh:*)",
+      "Bash(where ssh)",
+      "Bash(where scp)",
+      "Bash(where expect)",
+      "Bash(ping:*)",
+      "Bash(wsl:*)",
+      "Bash(wt.exe new-tab:*)"
+    ],
+    "deny": [],
+    "ask": [],
+    "additionalDirectories": [
+      "/var/www",
+      "/Users",
+      "/Users/work",
+      "/Users/work/product"
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+node_modules/*
+card-game-frontend/node_modules/*
+card-game-backend/node_modules/*
+card-game-frontend/.next/*
+card-game-backend/.next/*
+temp-test-code/*
+nul

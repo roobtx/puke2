@@ -1,0 +1,25 @@
+{
+  "timestamp": "2025-09-01T02:12:14.652Z",
+  "testUrl": "http://localhost:3005/multiplayer",
+  "viewport": "475x950",
+  "results": {
+    "pageLoad": "✅ 成功",
+    "createButton": "✅ 找到",
+    "aiPlayers": "❌ 未找到功能",
+    "gameStart": "❌ 未找到按钮",
+    "cardInteraction": "❌ 无卡牌",
+    "aiOperation": "🤖 已观察"
+  },
+  "screenshots": [
+    "01_multiplayer_page",
+    "02_after_create_click",
+    "03_ai_players_added",
+    "04_game_started",
+    "05_other_player_cards_test",
+    "06_my_cards_test",
+    "07_ai_round_1",
+    "07_ai_round_2",
+    "07_ai_round_3",
+    "08_final_state"
+  ]
+}

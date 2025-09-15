@@ -1,0 +1,39 @@
+{
+  "name": "card-game-backend",
+  "version": "1.0.0",
+  "description": "卡玛牌游戏后端API",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 3002",
+    "build": "next build",
+    "start": "next start -p 3002",
+    "websocket": "tsx src/websocket-server.ts",
+    "dev:all": "concurrently \"npm run dev\" \"npm run websocket\"",
+    "lint": "next lint",
+    "type-check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@types/cors": "^2.8.15",
+    "@types/node": "20.8.9",
+    "@types/react": "18.2.33",
+    "@types/react-dom": "18.2.14",
+    "cors": "^2.8.5",
+    "axios": "^1.7.7",
+    "qrcode": "^1.5.4",
+    "dotenv": "^17.2.2",
+    "mysql2": "^3.14.3",
+    "next": "14.0.0",
+    "react": "18.2.0",
+    "react-dom": "18.2.0",
+    "socket.io": "^4.8.1",
+    "socket.io-client": "^4.8.1",
+    "uuid": "^9.0.1",
+    "typescript": "5.2.2"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "eslint": "8.52.0",
+    "eslint-config-next": "14.0.0",
+    "tsx": "^4.20.5"
+  }
+}

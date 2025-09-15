@@ -1,0 +1,73 @@
+{
+  "timestamp": "2025-09-01T02:35:00.395Z",
+  "testStatus": "COMPLETED",
+  "fixes": {
+    "cardSelection": {
+      "tested": false,
+      "working": false,
+      "details": ""
+    },
+    "aiTimeout": {
+      "tested": true,
+      "working": true,
+      "details": "Turn changes observed: 2 in 18 seconds"
+    }
+  },
+  "screenshots": [
+    {
+      "step": 1,
+      "description": "homepage",
+      "filename": "verify_1756694102574_01_homepage.png"
+    },
+    {
+      "step": 2,
+      "description": "create_room_clicked",
+      "filename": "verify_1756694105764_02_create_room_clicked.png"
+    },
+    {
+      "step": 3,
+      "description": "room_created",
+      "filename": "verify_1756694108928_03_room_created.png"
+    },
+    {
+      "step": 4,
+      "description": "ai_players_added",
+      "filename": "verify_1756694109050_04_ai_players_added.png"
+    },
+    {
+      "step": 5,
+      "description": "game_started",
+      "filename": "verify_1756694114188_05_game_started.png"
+    },
+    {
+      "step": 6,
+      "description": "other_card_selection_test",
+      "filename": "verify_1756694116383_06_other_card_selection_test.png"
+    },
+    {
+      "step": 7,
+      "description": "ai_timeout_test",
+      "filename": "verify_1756694136664_07_ai_timeout_test.png"
+    },
+    {
+      "step": 8,
+      "description": "continued_gameplay_round_1",
+      "filename": "verify_1756694141771_08_continued_gameplay_round_1.png"
+    },
+    {
+      "step": 9,
+      "description": "continued_gameplay_round_2",
+      "filename": "verify_1756694146858_09_continued_gameplay_round_2.png"
+    },
+    {
+      "step": 10,
+      "description": "continued_gameplay_round_3",
+      "filename": "verify_1756694151962_10_continued_gameplay_round_3.png"
+    },
+    {
+      "step": 11,
+      "description": "final_game_state",
+      "filename": "verify_1756694152081_11_final_game_state.png"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+#!/usr/bin/expect -f
+
+set timeout 600
+
+spawn ssh work@coma.pw15.com "export NVM_DIR=\"\$HOME/.nvm\" && . \"\$NVM_DIR/nvm.sh\" && nvm use 20 && cd /home/work/www/coma/card-game-frontend && npm run build && ls -la .next/BUILD_ID"
+
+expect "password:"
+send "T!T@n1130\r"
+expect eof
+
+puts "\nFrontend build complete!"

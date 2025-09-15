@@ -1,0 +1,11 @@
+#!/usr/bin/expect -f
+
+set timeout 120
+
+spawn ssh work@coma.pw15.com "sleep 20 && pm2 ls && curl -I http://localhost:3401 2>&1 | head -5 && curl -I http://localhost:3402 2>&1 | head -5 && curl -I http://localhost:3403 2>&1 | head -5 && curl https://coma.pw15.com 2>&1 | head -10"
+
+expect "password:"
+send "T!T@n1130\r"
+expect eof
+
+puts "\nService verification complete!"

@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile - WeChat Login</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .profile-container {
+            background: white;
+            max-width: 600px;
+            margin: 0 auto;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .profile-header {
+            background: linear-gradient(135deg, #07c160 0%, #06a850 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 4px solid white;
+            margin: 0 auto 20px;
+            display: block;
+            object-fit: cover;
+        }
+
+        .avatar-placeholder {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .profile-name {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .profile-subtitle {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .profile-content {
+            padding: 40px 30px;
+        }
+
+        .profile-section {
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .section-icon {
+            width: 20px;
+            height: 20px;
+            margin-right: 10px;
+            opacity: 0.7;
+        }
+
+        .info-grid {
+            display: grid;
+            gap: 15px;
+        }
+
+        .info-item {
+            background: #f8f9fa;
+            padding: 15px 20px;
+            border-radius: 10px;
+            border-left: 4px solid #07c160;
+        }
+
+        .info-label {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .info-value {
+            font-size: 16px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .actions {
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 1px solid #e9ecef;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: #07c160;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #06a850;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #f8f9fa;
+            color: #333;
+            border: 2px solid #e9ecef;
+        }
+
+        .btn-secondary:hover {
+            background: #e9ecef;
+            transform: translateY(-2px);
+        }
+
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #c82333;
+            transform: translateY(-2px);
+        }
+
+        .loading {
+            text-align: center;
+            padding: 60px 20px;
+            color: #666;
+        }
+
+        .loading-spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #07c160;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .error-message {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        @media (max-width: 480px) {
+            .profile-container {
+                margin: 10px;
+                border-radius: 15px;
+            }
+
+            .profile-header {
+                padding: 30px 20px;
+            }
+
+            .profile-content {
+                padding: 30px 20px;
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="profile-container">
+        <div id="loadingState" class="loading">
+            <div class="loading-spinner"></div>
+            <p>Loading profile...</p>
+        </div>
+
+        <div id="errorState" class="error-message" style="display: none;">
+            <p>Failed to load profile. Please try logging in again.</p>
+            <a href="/" class="btn btn-primary" style="margin-top: 15px;">Back to Login</a>
+        </div>
+
+        <div id="profileState" style="display: none;">
+            <div class="profile-header">
+                <div id="avatarContainer"></div>
+                <h1 class="profile-name" id="profileName">Loading...</h1>
+                <p class="profile-subtitle">WeChat User</p>
+            </div>
+
+            <div class="profile-content">
+                <div class="profile-section">
+                    <h2 class="section-title">
+                        <span>👤</span>
+                        Personal Information
+                    </h2>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <div class="info-label">Nickname</div>
+                            <div class="info-value" id="userNickname">-</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">User ID</div>
+                            <div class="info-value" id="userId">-</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="profile-section">
+                    <h2 class="section-title">
+                        <span>📍</span>
+                        Location Information
+                    </h2>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <div class="info-label">Country</div>
+                            <div class="info-value" id="userCountry">-</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Province</div>
+                            <div class="info-value" id="userProvince">-</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">City</div>
+                            <div class="info-value" id="userCity">-</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <button class="btn btn-primary" onclick="refreshProfile()">
+                        <span>🔄</span>
+                        Refresh
+                    </button>
+                    <a href="/" class="btn btn-secondary">
+                        <span>🏠</span>
+                        Home
+                    </a>
+                    <button class="btn btn-danger" onclick="logout()">
+                        <span>🚪</span>
+                        Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentUser = null;
+
+        function displayProfile(userData) {
+            currentUser = userData;
+
+            // Update avatar
+            const avatarContainer = document.getElementById('avatarContainer');
+            if (userData.avatar_url) {
+                avatarContainer.innerHTML = `<img class="avatar" src="${userData.avatar_url}" alt="${userData.nickname}" onerror="showAvatarPlaceholder()">`;
+            } else {
+                showAvatarPlaceholder();
+            }
+
+            // Update profile information
+            document.getElementById('profileName').textContent = userData.nickname || 'WeChat User';
+            document.getElementById('userNickname').textContent = userData.nickname || '-';
+            document.getElementById('userId').textContent = userData.id || '-';
+            document.getElementById('userCountry').textContent = userData.country || '-';
+            document.getElementById('userProvince').textContent = userData.province || '-';
+            document.getElementById('userCity').textContent = userData.city || '-';
+
+            // Show profile state
+            document.getElementById('loadingState').style.display = 'none';
+            document.getElementById('errorState').style.display = 'none';
+            document.getElementById('profileState').style.display = 'block';
+        }
+
+        function showAvatarPlaceholder() {
+            const avatarContainer = document.getElementById('avatarContainer');
+            const firstChar = currentUser?.nickname?.charAt(0) || '👤';
+            avatarContainer.innerHTML = `<div class="avatar-placeholder">${firstChar}</div>`;
+        }
+
+        function showError() {
+            document.getElementById('loadingState').style.display = 'none';
+            document.getElementById('profileState').style.display = 'none';
+            document.getElementById('errorState').style.display = 'block';
+        }
+
+        async function loadProfile() {
+            try {
+                const response = await fetch('/api/auth/status');
+                const data = await response.json();
+
+                if (data.success && data.authenticated) {
+                    displayProfile(data.user);
+                } else {
+                    window.location.href = '/';
+                }
+            } catch (error) {
+                console.error('Error loading profile:', error);
+                showError();
+            }
+        }
+
+        async function refreshProfile() {
+            const refreshBtn = event.target;
+            const originalText = refreshBtn.innerHTML;
+            refreshBtn.innerHTML = '<div class="loading-spinner" style="width: 16px; height: 16px; margin-right: 8px;"></div>Refreshing...';
+            refreshBtn.disabled = true;
+
+            try {
+                await loadProfile();
+            } catch (error) {
+                console.error('Error refreshing profile:', error);
+            } finally {
+                refreshBtn.innerHTML = originalText;
+                refreshBtn.disabled = false;
+            }
+        }
+
+        async function logout() {
+            const logoutBtn = event.target;
+            const originalText = logoutBtn.innerHTML;
+            logoutBtn.innerHTML = '<div class="loading-spinner" style="width: 16px; height: 16px; margin-right: 8px;"></div>Logging out...';
+            logoutBtn.disabled = true;
+
+            try {
+                const response = await fetch('/api/auth/logout', {
+                    method: 'POST'
+                });
+
+                if (response.ok) {
+                    window.location.href = '/';
+                } else {
+                    throw new Error('Logout failed');
+                }
+            } catch (error) {
+                console.error('Error during logout:', error);
+                alert('Failed to logout. Please try again.');
+                logoutBtn.innerHTML = originalText;
+                logoutBtn.disabled = false;
+            }
+        }
+
+        // Load profile on page load
+        loadProfile();
+    </script>
+</body>
+</html>

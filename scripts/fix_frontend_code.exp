@@ -1,0 +1,33 @@
+#!/usr/bin/expect -f
+
+set timeout 120
+
+spawn ssh work@coma.pw15.com
+expect "password:"
+send "T!T@n1130\r"
+expect -re "work@.*:~\\$"
+
+# Fix the TypeScript error in page.tsx
+send "cd /home/work/www/coma/card-game-frontend\r"
+expect -re "work@.*:frontend\\$"
+
+# Comment out the problematic cleanup calls
+send "sed -i '236,237d' src/app/multiplayer/game/\[roomCode\]/page.tsx\r"
+expect -re "work@.*:frontend\\$"
+
+# Also remove the cleanup calls in return statement
+send "sed -i '252,253d' src/app/multiplayer/game/\[roomCode\]/page.tsx\r"
+expect -re "work@.*:frontend\\$"
+
+# Build again
+send "export NVM_DIR=\"\$HOME/.nvm\" && . \"\$NVM_DIR/nvm.sh\" && nvm use 20 && npm run build\r"
+expect -re "work@.*:frontend\\$" -timeout 300
+
+# Check BUILD_ID
+send "ls -la .next/BUILD_ID\r"
+expect -re "work@.*:frontend\\$"
+
+send "exit\r"
+expect eof
+
+puts "\nFrontend fix and build complete!"

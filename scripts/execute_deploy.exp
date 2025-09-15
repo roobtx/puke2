@@ -1,0 +1,19 @@
+#!/usr/bin/expect -f
+
+set timeout 1800
+
+# Upload the deployment script
+spawn scp /mnt/c/Puke2/scripts/auto_deploy_fixed.sh work@coma.pw15.com:/home/work/
+expect "password:"
+send "T!T@n1130\r"
+expect eof
+
+# Execute the deployment script
+spawn ssh work@coma.pw15.com "chmod +x /home/work/auto_deploy_fixed.sh && bash /home/work/auto_deploy_fixed.sh"
+expect "password:"
+send "T!T@n1130\r"
+expect eof
+
+puts "\n==================================="
+puts "Deployment execution completed!"
+puts "==================================="

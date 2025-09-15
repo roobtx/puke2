@@ -1,0 +1,10 @@
+#!/usr/bin/expect -f
+
+set timeout 120
+
+spawn ssh work@coma.pw15.com "pm2 logs --lines 100 --nostream"
+expect "password:"
+send "T!T@n1130\r"
+expect eof
+
+puts "\n=== PM2 Logs Retrieved ==="

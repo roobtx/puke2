@@ -1,0 +1,11 @@
+#!/usr/bin/expect -f
+
+set timeout 120
+
+spawn ssh work@coma.pw15.com "cd /home/work/www/coma/card-game-frontend && rm -rf .next && tar xzf /tmp/frontend-build.tar.gz && ls -la .next/ | head -5 && cd /home/work/www/coma/card-game-backend && rm -rf .next && tar xzf /tmp/backend-build.tar.gz && ls -la .next/ | head -5 && pm2 restart all && pm2 ls"
+
+expect "password:"
+send "T!T@n1130\r"
+expect eof
+
+puts "\nBuild extraction complete!"

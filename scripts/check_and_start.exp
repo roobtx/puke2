@@ -1,0 +1,20 @@
+#!/usr/bin/expect -f
+set timeout 60
+
+# Check if node is installed
+spawn ssh work@coma.pw15.com "which node && node --version"
+expect "password:"
+send "T!T@n1130\r"
+expect eof
+
+# Check if PM2 is installed
+spawn ssh work@coma.pw15.com "which pm2 && pm2 --version"
+expect "password:"
+send "T!T@n1130\r"
+expect eof
+
+# Try to start PM2 if available
+spawn ssh work@coma.pw15.com "cd /home/work/www/coma && pm2 start ecosystem.config.js && pm2 ls"
+expect "password:"
+send "T!T@n1130\r"
+expect eof

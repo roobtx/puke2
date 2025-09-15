@@ -1,0 +1,16 @@
+
+> card-game-frontend@1.0.0 dev
+> next dev
+
+   ▲ Next.js 14.0.0
+   - Local:        http://localhost:3000
+   - Environments: .env.local
+
+ ✓ Ready in 2.6s
+ ○ Compiling /page ...
+ ✓ Compiled /page in 1835ms (1232 modules)
+ ✓ Compiled in 409ms (588 modules)
+ ✓ Compiled in 275ms (588 modules)
+ ✓ Compiled /not-found in 295ms (1223 modules)
+ ✓ Compiled /multiplayer/lobby/page in 333ms (1351 modules)
+[?25h

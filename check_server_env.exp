@@ -1,0 +1,54 @@
+#!/usr/bin/expect -f
+
+set timeout 30
+set password "T!T@n1130"
+
+spawn ssh work@coma.pw15.com
+
+expect {
+    "password:" {
+        send "$password\r"
+    }
+    "yes/no" {
+        send "yes\r"
+        expect "password:"
+        send "$password\r"
+    }
+}
+
+expect "$ "
+
+# 检查Node版本
+send "node --version\r"
+expect "$ "
+
+# 检查NPM版本
+send "npm --version\r"
+expect "$ "
+
+# 检查PM2状态
+send "pm2 list\r"
+expect "$ "
+
+# 检查MySQL服务
+send "systemctl status mysql | head -3\r"
+expect "$ "
+
+# 检查前端依赖
+send "cd /home/work/www/coma/card-game-frontend && ls -la node_modules | wc -l\r"
+expect "$ "
+
+# 检查后端依赖
+send "cd /home/work/www/coma/card-game-backend && ls -la node_modules | wc -l\r"
+expect "$ "
+
+# 检查npm包完整性 - 前端
+send "cd /home/work/www/coma/card-game-frontend && npm ls --depth=0 2>&1 | head -20\r"
+expect "$ "
+
+# 检查npm包完整性 - 后端
+send "cd /home/work/www/coma/card-game-backend && npm ls --depth=0 2>&1 | head -20\r"
+expect "$ "
+
+send "exit\r"
+expect eof

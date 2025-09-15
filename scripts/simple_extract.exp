@@ -1,0 +1,13 @@
+#!/usr/bin/expect -f
+
+set timeout 300
+
+# Execute all commands in one SSH session
+spawn ssh work@coma.pw15.com "cd /home/work/www/coma/card-game-frontend && rm -rf .next && tar xzf /tmp/frontend-build.tar.gz && cd /home/work/www/coma/card-game-backend && rm -rf .next && tar xzf /tmp/backend-build.tar.gz && pm2 restart all && pm2 ls"
+
+expect "password:"
+send "T!T@n1130\r"
+
+expect eof
+
+puts "\nDeployment complete!"

@@ -1,0 +1,24 @@
+#!/usr/bin/expect -f
+
+set timeout 1200
+
+# Upload the deployment script
+spawn scp /mnt/c/Puke2/scripts/one_click_deploy.sh work@coma.pw15.com:/home/work/
+expect "password:"
+send "T!T@n1130\r"
+expect eof
+
+# Execute the deployment script
+spawn ssh work@coma.pw15.com "chmod +x /home/work/one_click_deploy.sh && bash /home/work/one_click_deploy.sh"
+expect "password:"
+send "T!T@n1130\r"
+
+expect {
+    "password for work:" {
+        send "T!T@n1130\r"
+        exp_continue
+    }
+    eof
+}
+
+puts "\nDeployment script execution completed!"

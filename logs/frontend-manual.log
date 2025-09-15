@@ -1,0 +1,34 @@
+
+> card-game-frontend@1.0.0 dev
+> next dev
+
+   ▲ Next.js 14.0.0
+   - Local:        http://localhost:3000
+   - Environments: .env.local
+
+ ✓ Ready in 3.9s
+ ○ Compiling /page ...
+ ✓ Compiled /page in 3.5s (1232 modules)
+ ✓ Compiled in 714ms (588 modules)
+ ○ Compiling /not-found ...
+ ✓ Compiled /not-found in 1397ms (1223 modules)
+ ✓ Compiled /multiplayer/page in 484ms (1231 modules)
+ ○ Compiling /multiplayer/lobby/page ...
+ ✓ Compiled /multiplayer/lobby/page in 860ms (1357 modules)
+ ○ Compiling /multiplayer/game/[roomCode]/page ...
+ ✓ Compiled /multiplayer/game/[roomCode]/page in 896ms (1414 modules)
+ ✓ Compiled in 528ms (1417 modules)
+ ✓ Compiled /not-found in 485ms (1422 modules)
+ ✓ Compiled in 1328ms (1403 modules)
+ ✓ Compiled in 1230ms (1417 modules)
+ ✓ Compiled in 1210ms (1417 modules)
+ ✓ Compiled in 814ms (1403 modules)
+ ✓ Compiled in 1562ms (1417 modules)
+ ✓ Compiled in 1260ms (1417 modules)
+ ✓ Compiled in 1392ms (1417 modules)
+ ✓ Compiled in 529ms (663 modules)
+ ✓ Compiled in 779ms (663 modules)
+ ✓ Compiled in 1508ms (1406 modules)
+ ✓ Compiled in 870ms (664 modules)
+ ✓ Compiled in 1159ms (1422 modules)
+ ✓ Compiled in 769ms (1422 modules)

@@ -1,0 +1,60 @@
+#!/usr/bin/expect -f
+
+set timeout 600
+
+puts "==================================="
+puts "Copying Local Build Files to Server"
+puts "==================================="
+
+# Copy frontend .next folder
+puts "\nCopying frontend build files..."
+spawn bash -c "cd /mnt/c/Puke2 && tar czf frontend-build.tar.gz -C card-game-frontend .next"
+expect eof
+
+spawn scp /mnt/c/Puke2/frontend-build.tar.gz work@coma.pw15.com:/tmp/
+expect "password:"
+send "T!T@n1130\r"
+expect eof
+
+# Copy backend .next folder
+puts "\nCopying backend build files..."
+spawn bash -c "cd /mnt/c/Puke2 && tar czf backend-build.tar.gz -C card-game-backend .next"
+expect eof
+
+spawn scp /mnt/c/Puke2/backend-build.tar.gz work@coma.pw15.com:/tmp/
+expect "password:"
+send "T!T@n1130\r"
+expect eof
+
+# Extract on server and restart services
+puts "\nExtracting and restarting services..."
+spawn ssh work@coma.pw15.com
+expect "password:"
+send "T!T@n1130\r"
+
+expect "$ "
+send "cd /home/work/www/coma/card-game-frontend\r"
+expect "$ "
+send "rm -rf .next\r"
+expect "$ "
+send "tar xzf /tmp/frontend-build.tar.gz\r"
+expect "$ "
+
+send "cd /home/work/www/coma/card-game-backend\r"
+expect "$ "
+send "rm -rf .next\r"
+expect "$ "
+send "tar xzf /tmp/backend-build.tar.gz\r"
+expect "$ "
+
+send "pm2 restart all\r"
+expect "$ "
+send "pm2 ls\r"
+expect "$ "
+
+send "exit\r"
+expect eof
+
+puts "\n==================================="
+puts "Local builds deployed successfully!"
+puts "==================================="

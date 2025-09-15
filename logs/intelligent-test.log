@@ -1,0 +1,495 @@
+馃 鍚姩鏅鸿兘娓告垙鑷姩鍖栨祴璇?- 鐪熷疄绠楃墝鍜屾搷浣?
+馃幆 娴嬭瘯缁堢偣锛氭垚鍔熸墦瀹屼竴灞€锛屽苟缁撶畻璁″垎
+
+馃搷 蹇€熻缃細杩涘叆4浜烘父鎴?..
+  馃殌 蹇€熻繘鍏ュ浜烘父鎴?..
+  馃 蹇€熸坊鍔?涓狝I鐜╁...
+    鈿狅笍 鏈壘鍒版坊鍔燗I鎸夐挳(绗?娆?
+  鈿狅笍 鏈壘鍒板紑濮嬫父鎴忔寜閽紝灏濊瘯鐩存帴杩涘叆娓告垙椤甸潰
+  馃悰 [椤甸潰鏃ュ織] [GAME] 妫€鏌ユ父鎴忛〉闈㈢姸鎬?- 鎴块棿浠ｇ爜: WFE3W1
+  馃悰 [椤甸潰鏃ュ織] [GAME] WebSocket杩炴帴鐘舵€? false
+  馃悰 [椤甸潰鏃ュ織] [GAME] 褰撳墠鎴块棿: null
+  馃悰 [椤甸潰鏃ュ織] [GAME] 娓告垙鐘舵€? null
+  馃悰 [椤甸潰鏃ュ織] [GAME] 绛夊緟杩炴帴寤虹珛...
+  馃悰 [椤甸潰鏃ュ織] [GAME] 妫€鏌ユ父鎴忛〉闈㈢姸鎬?- 鎴块棿浠ｇ爜: WFE3W1
+  馃悰 [椤甸潰鏃ュ織] [GAME] WebSocket杩炴帴鐘舵€? false
+  馃悰 [椤甸潰鏃ュ織] [GAME] 褰撳墠鎴块棿: null
+  馃悰 [椤甸潰鏃ュ織] [GAME] 娓告垙鐘舵€? null
+  馃悰 [椤甸潰鏃ュ織] [GAME] 绛夊緟杩炴帴寤虹珛...
+  馃悰 [椤甸潰鏃ュ織] [GAME] 妫€鏌ユ父鎴忛〉闈㈢姸鎬?- 鎴块棿浠ｇ爜: WFE3W1
+  馃悰 [椤甸潰鏃ュ織] [GAME] WebSocket杩炴帴鐘舵€? true
+  馃悰 [椤甸潰鏃ュ織] [GAME] 褰撳墠鎴块棿: null
+  馃悰 [椤甸潰鏃ュ織] [GAME] 娓告垙鐘舵€? null
+  馃悰 [椤甸潰鏃ュ織] [GAME] 灏濊瘯鍔犲叆鎴块棿: WFE3W1
+  馃悰 [椤甸潰鏃ュ織] [GAME] 绛夊緟WebSocket鐘舵€佸悓姝?.. (33ms)
+  馃悰 [椤甸潰鏃ュ織] [GAME] 妫€鏌ユ父鎴忛〉闈㈢姸鎬?- 鎴块棿浠ｇ爜: WFE3W1
+  馃悰 [椤甸潰鏃ュ織] [GAME] WebSocket杩炴帴鐘舵€? true
+  馃悰 [椤甸潰鏃ュ織] [GAME] 褰撳墠鎴块棿: null
+  馃悰 [椤甸潰鏃ュ織] [GAME] 娓告垙鐘舵€? null
+  馃悰 [椤甸潰鏃ュ織] [GAME] 绛夊緟WebSocket鐘舵€佸悓姝?.. (37ms)
+  馃悰 [椤甸潰鏃ュ織] [GAME] 妫€鏌ユ父鎴忛〉闈㈢姸鎬?- 鎴块棿浠ｇ爜: WFE3W1
+  馃悰 [椤甸潰鏃ュ織] [GAME] WebSocket杩炴帴鐘舵€? true
+  馃悰 [椤甸潰鏃ュ織] [GAME] 褰撳墠鎴块棿: null
+  馃悰 [椤甸潰鏃ュ織] [GAME] 娓告垙鐘舵€? {roomCode: WFE3W1, gameMode: classic, players: Array(1), currentRound: 0, maxRounds: 15}
+  馃悰 [椤甸潰鏃ュ織] [GAME] 妫€娴嬪埌娓告垙鐘舵€侊紝鏄剧ず娓告垙鐣岄潰
+  馃悰 [椤甸潰鏃ュ織] [AUTOTEST] 鑷姩娣诲姞AI骞跺紑濮嬫父鎴?..
+  馃悰 [椤甸潰鏃ュ織] [AUTOTEST] joinRoom -> auto add bots & start
+  馃悰 [椤甸潰鏃ュ織] [GAME] 鎴愬姛鍔犲叆鎴块棿: WFE3W1
+  馃悰 [椤甸潰鏃ュ織] [GAME] 妫€鏌ユ父鎴忛〉闈㈢姸鎬?- 鎴块棿浠ｇ爜: WFE3W1
+  馃悰 [椤甸潰鏃ュ織] [GAME] WebSocket杩炴帴鐘舵€? true
+  馃悰 [椤甸潰鏃ュ織] [GAME] 褰撳墠鎴块棿: {id: 1099, room_code: WFE3W1, game_mode: classic, max_players: 4, current_players: 1}
+  馃悰 [椤甸潰鏃ュ織] [GAME] 娓告垙鐘舵€? {roomCode: WFE3W1, gameMode: classic, players: Array(1), currentRound: 0, maxRounds: 15}
+  馃悰 [椤甸潰鏃ュ織] [GAME] 妫€娴嬪埌娓告垙鐘舵€侊紝鏄剧ず娓告垙鐣岄潰
+  馃悰 [椤甸潰鏃ュ織] [GAME] 妫€鏌ユ父鎴忛〉闈㈢姸鎬?- 鎴块棿浠ｇ爜: WFE3W1
+  馃悰 [椤甸潰鏃ュ織] [GAME] WebSocket杩炴帴鐘舵€? true
+  馃悰 [椤甸潰鏃ュ織] [GAME] 褰撳墠鎴块棿: {id: 1099, room_code: WFE3W1, game_mode: classic, max_players: 4, current_players: 1}
+  馃悰 [椤甸潰鏃ュ織] [GAME] 娓告垙鐘舵€? {roomCode: WFE3W1, gameMode: classic, players: Array(2), currentRound: 0, maxRounds: 15}
+  馃悰 [椤甸潰鏃ュ織] [GAME] 妫€娴嬪埌娓告垙鐘舵€侊紝鏄剧ず娓告垙鐣岄潰
+  馃悰 [椤甸潰鏃ュ織] [DEBUG] 鏀跺埌game_state_update浜嬩欢
+  馃悰 [椤甸潰鏃ュ織] [DEBUG] 瀹屾暣gameState: {
+  "roomCode": "WFE3W1",
+  "gameMode": "classic",
+  "players": [
+    {
+      "userId": 3208,
+      "socketId": "Vc07a5v6YXpb96azAAAD",
+      "nickname": "鐜╁878",
+      "isReady": false,
+      "score": 0,
+      "wonCards": [],
+      "handCards": [],
+      "connectionStatus": "connected"
+    },
+    {
+      "userId": 1757884229669,
+      "socketId": "bot_1757884229669",
+      "nickname": "馃 鏅鸿兘灏忓姪鎵?,
+      "isReady": true,
+      "score": 0,
+      "wonCards": [],
+      "handCards": [],
+      "connectionStatus": "connected"
+    }
+  ],
+  "currentRound": 0,
+  "maxRounds": 15,
+  "targetCard": null,
+  "gameStatus": "waiting",
+  "roundStartTime": null,
+  "timeLimit": 60,
+  "targetsOnTable": [],
+  "toolsOnTable": [],
+  "gradeId": "lobby",
+  "entryFee": 0
+}
+  馃悰 [椤甸潰鏃ュ織] [DEBUG] 鏀跺埌game_state_update浜嬩欢
+  馃悰 [椤甸潰鏃ュ織] [DEBUG] 瀹屾暣gameState: {
+  "roomCode": "WFE3W1",
+  "gameMode": "classic",
+  "players": [
+    {
+      "userId": 3208,
+      "socketId": "Vc07a5v6YXpb96azAAAD",
+      "nickname": "鐜╁878",
+      "isReady": false,
+      "score": 0,
+      "wonCards": [],
+      "handCards": [],
+      "connectionStatus": "connected"
+    },
+    {
+      "userId": 1757884229669,
+      "socketId": "bot_1757884229669",
+      "nickname": "馃 鏅鸿兘灏忓姪鎵?,
+      "isReady": true,
+      "score": 0,
+      "wonCards": [],
+      "handCards": [],
+      "connectionStatus": "connected"
+    }
+  ],
+  "currentRound": 0,
+  "maxRounds": 15,
+  "targetCard": null,
+  "gameStatus": "waiting",
+  "roundStartTime": null,
+  "timeLimit": 60,
+  "targetsOnTable": [],
+  "toolsOnTable": [],
+  "gradeId": "lobby",
+  "entryFee": 0
+}
+  馃悰 [椤甸潰鏃ュ織] [GAME] 妫€鏌ユ父鎴忛〉闈㈢姸鎬?- 鎴块棿浠ｇ爜: WFE3W1
+  馃悰 [椤甸潰鏃ュ織] [GAME] WebSocket杩炴帴鐘舵€? true
+  馃悰 [椤甸潰鏃ュ織] [GAME] 褰撳墠鎴块棿: {id: 1099, room_code: WFE3W1, game_mode: classic, max_players: 4, current_players: 1}
+  馃悰 [椤甸潰鏃ュ織] [GAME] 娓告垙鐘舵€? {roomCode: WFE3W1, gameMode: classic, players: Array(2), currentRound: 0, maxRounds: 15}
+  馃悰 [椤甸潰鏃ュ織] [GAME] 妫€娴嬪埌娓告垙鐘舵€侊紝鏄剧ず娓告垙鐣岄潰
+  馃Л 鍒濆HUD: {"round":"0","targets":"0","tools":"0"}
+  鉁?蹇€熸父鎴忚缃畬鎴?
+馃 寮€濮嬫櫤鑳芥父鎴忓惊鐜?- 鐪熷疄绠楃墝鍜屾搷浣?==========================================
+
+馃幉 绗?鍥炲悎寮€濮?..  鈴憋笍 +0.0s since last loop
+  馃Л HUD: round=0 timeLeft=0s targets=0 tools=0
+  馃搳 娓告垙鐘舵€?
+    - 娓告垙鐘舵€? waiting
+    - 鏄惁鎴戠殑鍥炲悎: false
+    - 褰撳墠鐜╁: 鏈煡
+    - 鐜╁鍒嗘暟: []
+    - 鐩爣鐗? []
+    - 鎵€鏈夊伐鍏风墝: []
+  鈴?绛夊緟AI鐜╁鎿嶄綔...
+
+馃幉 绗?鍥炲悎寮€濮?..  鈴憋笍 +31.6s since last loop
+  馃Л HUD: round=0 timeLeft=0s targets=0 tools=0
+  馃搳 娓告垙鐘舵€?
+    - 娓告垙鐘舵€? waiting
+    - 鏄惁鎴戠殑鍥炲悎: false
+    - 褰撳墠鐜╁: 鏈煡
+    - 鐜╁鍒嗘暟: []
+    - 鐩爣鐗? []
+    - 鎵€鏈夊伐鍏风墝: []
+  鈴?绛夊緟AI鐜╁鎿嶄綔...
+
+馃幉 绗?鍥炲悎寮€濮?..  鈴憋笍 +31.6s since last loop
+  馃Л HUD: round=0 timeLeft=0s targets=0 tools=0
+  馃搳 娓告垙鐘舵€?
+    - 娓告垙鐘舵€? waiting
+    - 鏄惁鎴戠殑鍥炲悎: false
+    - 褰撳墠鐜╁: 鏈煡
+    - 鐜╁鍒嗘暟: []
+    - 鐩爣鐗? []
+    - 鎵€鏈夊伐鍏风墝: []
+  鈴?绛夊緟AI鐜╁鎿嶄綔...
+
+馃幉 绗?鍥炲悎寮€濮?..  鈴憋笍 +31.6s since last loop
+  馃Л HUD: round=0 timeLeft=0s targets=0 tools=0
+  馃搳 娓告垙鐘舵€?
+    - 娓告垙鐘舵€? waiting
+    - 鏄惁鎴戠殑鍥炲悎: false
+    - 褰撳墠鐜╁: 鏈煡
+    - 鐜╁鍒嗘暟: []
+    - 鐩爣鐗? []
+    - 鎵€鏈夊伐鍏风墝: []
+  鈴?绛夊緟AI鐜╁鎿嶄綔...
+
+馃幉 绗?鍥炲悎寮€濮?..  鈴憋笍 +31.6s since last loop
+  馃Л HUD: round=0 timeLeft=0s targets=0 tools=0
+  馃搳 娓告垙鐘舵€?
+    - 娓告垙鐘舵€? waiting
+    - 鏄惁鎴戠殑鍥炲悎: false
+    - 褰撳墠鐜╁: 鏈煡
+    - 鐜╁鍒嗘暟: []
+    - 鐩爣鐗? []
+    - 鎵€鏈夊伐鍏风墝: []
+  鈴?绛夊緟AI鐜╁鎿嶄綔...
+
+馃幉 绗?鍥炲悎寮€濮?..  鈴憋笍 +31.6s since last loop
+  馃Л HUD: round=0 timeLeft=0s targets=0 tools=0
+  馃搳 娓告垙鐘舵€?
+    - 娓告垙鐘舵€? waiting
+    - 鏄惁鎴戠殑鍥炲悎: false
+    - 褰撳墠鐜╁: 鏈煡
+    - 鐜╁鍒嗘暟: []
+    - 鐩爣鐗? []
+    - 鎵€鏈夊伐鍏风墝: []
+  鈴?绛夊緟AI鐜╁鎿嶄綔...
+
+馃幉 绗?鍥炲悎寮€濮?..  鈴憋笍 +31.6s since last loop
+  馃Л HUD: round=0 timeLeft=0s targets=0 tools=0
+  馃搳 娓告垙鐘舵€?
+    - 娓告垙鐘舵€? waiting
+    - 鏄惁鎴戠殑鍥炲悎: false
+    - 褰撳墠鐜╁: 鏈煡
+    - 鐜╁鍒嗘暟: []
+    - 鐩爣鐗? []
+    - 鎵€鏈夊伐鍏风墝: []
+  鈴?绛夊緟AI鐜╁鎿嶄綔...
+
+馃幉 绗?鍥炲悎寮€濮?..  鈴憋笍 +31.6s since last loop
+  馃Л HUD: round=0 timeLeft=0s targets=0 tools=0
+  馃搳 娓告垙鐘舵€?
+    - 娓告垙鐘舵€? waiting
+    - 鏄惁鎴戠殑鍥炲悎: false
+    - 褰撳墠鐜╁: 鏈煡
+    - 鐜╁鍒嗘暟: []
+    - 鐩爣鐗? []
+    - 鎵€鏈夊伐鍏风墝: []
+  鈴?绛夊緟AI鐜╁鎿嶄綔...
+
+馃幉 绗?鍥炲悎寮€濮?..  鈴憋笍 +31.6s since last loop
+  馃Л HUD: round=0 timeLeft=0s targets=0 tools=0
+  馃搳 娓告垙鐘舵€?
+    - 娓告垙鐘舵€? waiting
+    - 鏄惁鎴戠殑鍥炲悎: false
+    - 褰撳墠鐜╁: 鏈煡
+    - 鐜╁鍒嗘暟: []
+    - 鐩爣鐗? []
+    - 鎵€鏈夊伐鍏风墝: []
+  鈴?绛夊緟AI鐜╁鎿嶄綔...
+
+馃幉 绗?0鍥炲悎寮€濮?..  鈴憋笍 +31.6s since last loop
+  馃Л HUD: round=0 timeLeft=0s targets=0 tools=0
+  馃搳 娓告垙鐘舵€?
+    - 娓告垙鐘舵€? waiting
+    - 鏄惁鎴戠殑鍥炲悎: false
+    - 褰撳墠鐜╁: 鏈煡
+    - 鐜╁鍒嗘暟: []
+    - 鐩爣鐗? []
+    - 鎵€鏈夊伐鍏风墝: []
+  鈴?绛夊緟AI鐜╁鎿嶄綔...
+
+馃幉 绗?1鍥炲悎寮€濮?..  鈴憋笍 +31.6s since last loop
+  馃Л HUD: round=0 timeLeft=0s targets=0 tools=0
+  馃搳 娓告垙鐘舵€?
+    - 娓告垙鐘舵€? waiting
+    - 鏄惁鎴戠殑鍥炲悎: false
+    - 褰撳墠鐜╁: 鏈煡
+    - 鐜╁鍒嗘暟: []
+    - 鐩爣鐗? []
+    - 鎵€鏈夊伐鍏风墝: []
+  鈴?绛夊緟AI鐜╁鎿嶄綔...
+
+馃幉 绗?2鍥炲悎寮€濮?..  鈴憋笍 +31.6s since last loop
+  馃Л HUD: round=0 timeLeft=0s targets=0 tools=0
+  馃搳 娓告垙鐘舵€?
+    - 娓告垙鐘舵€? waiting
+    - 鏄惁鎴戠殑鍥炲悎: false
+    - 褰撳墠鐜╁: 鏈煡
+    - 鐜╁鍒嗘暟: []
+    - 鐩爣鐗? []
+    - 鎵€鏈夊伐鍏风墝: []
+  鈴?绛夊緟AI鐜╁鎿嶄綔...
+
+馃幉 绗?3鍥炲悎寮€濮?..  鈴憋笍 +31.6s since last loop
+  馃Л HUD: round=0 timeLeft=0s targets=0 tools=0
+  馃搳 娓告垙鐘舵€?
+    - 娓告垙鐘舵€? waiting
+    - 鏄惁鎴戠殑鍥炲悎: false
+    - 褰撳墠鐜╁: 鏈煡
+    - 鐜╁鍒嗘暟: []
+    - 鐩爣鐗? []
+    - 鎵€鏈夊伐鍏风墝: []
+  鈴?绛夊緟AI鐜╁鎿嶄綔...
+
+馃幉 绗?4鍥炲悎寮€濮?..  鈴憋笍 +31.6s since last loop
+  馃Л HUD: round=0 timeLeft=0s targets=0 tools=0
+  馃搳 娓告垙鐘舵€?
+    - 娓告垙鐘舵€? waiting
+    - 鏄惁鎴戠殑鍥炲悎: false
+    - 褰撳墠鐜╁: 鏈煡
+    - 鐜╁鍒嗘暟: []
+    - 鐩爣鐗? []
+    - 鎵€鏈夊伐鍏风墝: []
+  鈴?绛夊緟AI鐜╁鎿嶄綔...
+
+馃幉 绗?5鍥炲悎寮€濮?..  鈴憋笍 +31.6s since last loop
+  馃Л HUD: round=0 timeLeft=0s targets=0 tools=0
+  馃搳 娓告垙鐘舵€?
+    - 娓告垙鐘舵€? waiting
+    - 鏄惁鎴戠殑鍥炲悎: false
+    - 褰撳墠鐜╁: 鏈煡
+    - 鐜╁鍒嗘暟: []
+    - 鐩爣鐗? []
+    - 鎵€鏈夊伐鍏风墝: []
+  鈴?绛夊緟AI鐜╁鎿嶄綔...
+
+馃幉 绗?6鍥炲悎寮€濮?..  鈴憋笍 +31.6s since last loop
+  馃Л HUD: round=0 timeLeft=0s targets=0 tools=0
+  馃搳 娓告垙鐘舵€?
+    - 娓告垙鐘舵€? waiting
+    - 鏄惁鎴戠殑鍥炲悎: false
+    - 褰撳墠鐜╁: 鏈煡
+    - 鐜╁鍒嗘暟: []
+    - 鐩爣鐗? []
+    - 鎵€鏈夊伐鍏风墝: []
+  鈴?绛夊緟AI鐜╁鎿嶄綔...
+
+馃幉 绗?7鍥炲悎寮€濮?..  鈴憋笍 +31.6s since last loop
+  馃Л HUD: round=0 timeLeft=0s targets=0 tools=0
+  馃搳 娓告垙鐘舵€?
+    - 娓告垙鐘舵€? waiting
+    - 鏄惁鎴戠殑鍥炲悎: false
+    - 褰撳墠鐜╁: 鏈煡
+    - 鐜╁鍒嗘暟: []
+    - 鐩爣鐗? []
+    - 鎵€鏈夊伐鍏风墝: []
+  鈴?绛夊緟AI鐜╁鎿嶄綔...
+
+馃幉 绗?8鍥炲悎寮€濮?..  鈴憋笍 +31.6s since last loop
+  馃Л HUD: round=0 timeLeft=0s targets=0 tools=0
+  馃搳 娓告垙鐘舵€?
+    - 娓告垙鐘舵€? waiting
+    - 鏄惁鎴戠殑鍥炲悎: false
+    - 褰撳墠鐜╁: 鏈煡
+    - 鐜╁鍒嗘暟: []
+    - 鐩爣鐗? []
+    - 鎵€鏈夊伐鍏风墝: []
+  鈴?绛夊緟AI鐜╁鎿嶄綔...
+
+馃幉 绗?9鍥炲悎寮€濮?..  鈴憋笍 +31.6s since last loop
+  馃Л HUD: round=0 timeLeft=0s targets=0 tools=0
+  馃搳 娓告垙鐘舵€?
+    - 娓告垙鐘舵€? waiting
+    - 鏄惁鎴戠殑鍥炲悎: false
+    - 褰撳墠鐜╁: 鏈煡
+    - 鐜╁鍒嗘暟: []
+    - 鐩爣鐗? []
+    - 鎵€鏈夊伐鍏风墝: []
+  鈴?绛夊緟AI鐜╁鎿嶄綔...
+
+馃幉 绗?0鍥炲悎寮€濮?..  鈴憋笍 +31.6s since last loop
+  馃Л HUD: round=0 timeLeft=0s targets=0 tools=0
+  馃搳 娓告垙鐘舵€?
+    - 娓告垙鐘舵€? waiting
+    - 鏄惁鎴戠殑鍥炲悎: false
+    - 褰撳墠鐜╁: 鏈煡
+    - 鐜╁鍒嗘暟: []
+    - 鐩爣鐗? []
+    - 鎵€鏈夊伐鍏风墝: []
+  鈴?绛夊緟AI鐜╁鎿嶄綔...
+  馃悰 [椤甸潰鏃ュ織] [GAME] 妫€鏌ユ父鎴忛〉闈㈢姸鎬?- 鎴块棿浠ｇ爜: WFE3W1
+  馃悰 [椤甸潰鏃ュ織] [GAME] WebSocket杩炴帴鐘舵€? false
+  馃悰 [椤甸潰鏃ュ織] [GAME] 褰撳墠鎴块棿: {id: 1099, room_code: WFE3W1, game_mode: classic, max_players: 4, current_players: 1}
+  馃悰 [椤甸潰鏃ュ織] [GAME] 娓告垙鐘舵€? {roomCode: WFE3W1, gameMode: classic, players: Array(2), currentRound: 0, maxRounds: 15}
+  馃悰 [椤甸潰鏃ュ織] [GAME] 绛夊緟杩炴帴寤虹珛...
+  馃悰 [椤甸潰鏃ュ織] [GAME] 妫€鏌ユ父鎴忛〉闈㈢姸鎬?- 鎴块棿浠ｇ爜: WFE3W1
+  馃悰 [椤甸潰鏃ュ織] [GAME] WebSocket杩炴帴鐘舵€? true
+  馃悰 [椤甸潰鏃ュ織] [GAME] 褰撳墠鎴块棿: {id: 1099, room_code: WFE3W1, game_mode: classic, max_players: 4, current_players: 1}
+  馃悰 [椤甸潰鏃ュ織] [GAME] 娓告垙鐘舵€? {roomCode: WFE3W1, gameMode: classic, players: Array(2), currentRound: 0, maxRounds: 15}
+  馃悰 [椤甸潰鏃ュ織] [GAME] 妫€娴嬪埌娓告垙鐘舵€侊紝鏄剧ず娓告垙鐣岄潰
+
+馃幉 绗?1鍥炲悎寮€濮?..  鈴憋笍 +31.6s since last loop
+  馃Л HUD: round=0 timeLeft=0s targets=0 tools=0
+  馃搳 娓告垙鐘舵€?
+    - 娓告垙鐘舵€? waiting
+    - 鏄惁鎴戠殑鍥炲悎: false
+    - 褰撳墠鐜╁: 鏈煡
+    - 鐜╁鍒嗘暟: []
+    - 鐩爣鐗? []
+    - 鎵€鏈夊伐鍏风墝: []
+  鈴?绛夊緟AI鐜╁鎿嶄綔...
+  馃悰 [椤甸潰鏃ュ織] [GAME] 妫€鏌ユ父鎴忛〉闈㈢姸鎬?- 鎴块棿浠ｇ爜: WFE3W1
+  馃悰 [椤甸潰鏃ュ織] [GAME] WebSocket杩炴帴鐘舵€? false
+  馃悰 [椤甸潰鏃ュ織] [GAME] 褰撳墠鎴块棿: {id: 1099, room_code: WFE3W1, game_mode: classic, max_players: 4, current_players: 1}
+  馃悰 [椤甸潰鏃ュ織] [GAME] 娓告垙鐘舵€? {roomCode: WFE3W1, gameMode: classic, players: Array(2), currentRound: 0, maxRounds: 15}
+  馃悰 [椤甸潰鏃ュ織] [GAME] 绛夊緟杩炴帴寤虹珛...
+  馃悰 [椤甸潰鏃ュ織] [GAME] 妫€鏌ユ父鎴忛〉闈㈢姸鎬?- 鎴块棿浠ｇ爜: WFE3W1
+  馃悰 [椤甸潰鏃ュ織] [GAME] WebSocket杩炴帴鐘舵€? true
+  馃悰 [椤甸潰鏃ュ織] [GAME] 褰撳墠鎴块棿: {id: 1099, room_code: WFE3W1, game_mode: classic, max_players: 4, current_players: 1}
+  馃悰 [椤甸潰鏃ュ織] [GAME] 娓告垙鐘舵€? {roomCode: WFE3W1, gameMode: classic, players: Array(2), currentRound: 0, maxRounds: 15}
+  馃悰 [椤甸潰鏃ュ織] [GAME] 妫€娴嬪埌娓告垙鐘舵€侊紝鏄剧ず娓告垙鐣岄潰
+
+馃幉 绗?2鍥炲悎寮€濮?..  鈴憋笍 +31.6s since last loop
+  馃Л HUD: round=0 timeLeft=0s targets=0 tools=0
+  馃搳 娓告垙鐘舵€?
+    - 娓告垙鐘舵€? waiting
+    - 鏄惁鎴戠殑鍥炲悎: false
+    - 褰撳墠鐜╁: 鏈煡
+    - 鐜╁鍒嗘暟: []
+    - 鐩爣鐗? []
+    - 鎵€鏈夊伐鍏风墝: []
+  鈴?绛夊緟AI鐜╁鎿嶄綔...
+
+馃幉 绗?3鍥炲悎寮€濮?..  鈴憋笍 +31.6s since last loop
+  馃Л HUD: round=0 timeLeft=0s targets=0 tools=0
+  馃搳 娓告垙鐘舵€?
+    - 娓告垙鐘舵€? waiting
+    - 鏄惁鎴戠殑鍥炲悎: false
+    - 褰撳墠鐜╁: 鏈煡
+    - 鐜╁鍒嗘暟: []
+    - 鐩爣鐗? []
+    - 鎵€鏈夊伐鍏风墝: []
+  鈴?绛夊緟AI鐜╁鎿嶄綔...
+
+馃幉 绗?4鍥炲悎寮€濮?..  鈴憋笍 +31.6s since last loop
+  馃Л HUD: round=0 timeLeft=0s targets=0 tools=0
+  馃搳 娓告垙鐘舵€?
+    - 娓告垙鐘舵€? waiting
+    - 鏄惁鎴戠殑鍥炲悎: false
+    - 褰撳墠鐜╁: 鏈煡
+    - 鐜╁鍒嗘暟: []
+    - 鐩爣鐗? []
+    - 鎵€鏈夊伐鍏风墝: []
+  鈴?绛夊緟AI鐜╁鎿嶄綔...
+
+馃幉 绗?5鍥炲悎寮€濮?..  鈴憋笍 +31.6s since last loop
+  馃Л HUD: round=0 timeLeft=0s targets=0 tools=0
+  馃搳 娓告垙鐘舵€?
+    - 娓告垙鐘舵€? waiting
+    - 鏄惁鎴戠殑鍥炲悎: false
+    - 褰撳墠鐜╁: 鏈煡
+    - 鐜╁鍒嗘暟: []
+    - 鐩爣鐗? []
+    - 鎵€鏈夊伐鍏风墝: []
+  鈴?绛夊緟AI鐜╁鎿嶄綔...
+
+馃幉 绗?6鍥炲悎寮€濮?..  鈴憋笍 +31.6s since last loop
+  馃Л HUD: round=0 timeLeft=0s targets=0 tools=0
+  馃搳 娓告垙鐘舵€?
+    - 娓告垙鐘舵€? waiting
+    - 鏄惁鎴戠殑鍥炲悎: false
+    - 褰撳墠鐜╁: 鏈煡
+    - 鐜╁鍒嗘暟: []
+    - 鐩爣鐗? []
+    - 鎵€鏈夊伐鍏风墝: []
+  鈴?绛夊緟AI鐜╁鎿嶄綔...
+
+馃幉 绗?7鍥炲悎寮€濮?..  鈴憋笍 +31.6s since last loop
+  馃Л HUD: round=0 timeLeft=0s targets=0 tools=0
+  馃搳 娓告垙鐘舵€?
+    - 娓告垙鐘舵€? waiting
+    - 鏄惁鎴戠殑鍥炲悎: false
+    - 褰撳墠鐜╁: 鏈煡
+    - 鐜╁鍒嗘暟: []
+    - 鐩爣鐗? []
+    - 鎵€鏈夊伐鍏风墝: []
+  鈴?绛夊緟AI鐜╁鎿嶄綔...
+
+馃幉 绗?8鍥炲悎寮€濮?..  鈴憋笍 +31.6s since last loop
+  馃Л HUD: round=0 timeLeft=0s targets=0 tools=0
+  馃搳 娓告垙鐘舵€?
+    - 娓告垙鐘舵€? waiting
+    - 鏄惁鎴戠殑鍥炲悎: false
+    - 褰撳墠鐜╁: 鏈煡
+    - 鐜╁鍒嗘暟: []
+    - 鐩爣鐗? []
+    - 鎵€鏈夊伐鍏风墝: []
+  鈴?绛夊緟AI鐜╁鎿嶄綔...
+
+馃幉 绗?9鍥炲悎寮€濮?..  鈴憋笍 +31.6s since last loop
+  馃Л HUD: round=0 timeLeft=0s targets=0 tools=0
+  馃搳 娓告垙鐘舵€?
+    - 娓告垙鐘舵€? waiting
+    - 鏄惁鎴戠殑鍥炲悎: false
+    - 褰撳墠鐜╁: 鏈煡
+    - 鐜╁鍒嗘暟: []
+    - 鐩爣鐗? []
+    - 鎵€鏈夊伐鍏风墝: []
+  鈴?绛夊緟AI鐜╁鎿嶄綔...
+
+馃幉 绗?0鍥炲悎寮€濮?..  鈴憋笍 +31.6s since last loop
+  馃Л HUD: round=0 timeLeft=0s targets=0 tools=0
+  馃搳 娓告垙鐘舵€?
+    - 娓告垙鐘舵€? waiting
+    - 鏄惁鎴戠殑鍥炲悎: false
+    - 褰撳墠鐜╁: 鏈煡
+    - 鐜╁鍒嗘暟: []
+    - 鐩爣鐗? []
+    - 鎵€鏈夊伐鍏风墝: []
+  鈴?绛夊緟AI鐜╁鎿嶄綔...
+
+==========================================
+鈿狅笍 娓告垙娴嬭瘯杈惧埌鏈€澶у洖鍚堟暟闄愬埗
+
+===== 鑷姩鏍￠獙鎶ュ憡 (杩涜涓揩鐓? =====
+- 鍊掕鏃惰缃? 60s
+- 璁板綍鍒扮殑鍥炲悎鍙樻洿娆℃暟: 0
+- 鐩爣鐗屾暟閲忥紙骞冲潎锛? 0.00锛堝簲鈮?锛?- 妗岄潰宸ュ叿鐗屾暟閲忥紙骞冲潎锛? 0.00
+==============================
+
+
+鈴憋笍 鎬荤敤鏃? 947.4s
+
+馃攧 娴忚鍣ㄥ皢淇濇寔寮€鍚?5绉掍緵鏈€缁堟鏌?..
+
+馃憢 鏅鸿兘娓告垙鑷姩鍖栨祴璇曠粨鏉?

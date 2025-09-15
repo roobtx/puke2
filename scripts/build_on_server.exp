@@ -1,0 +1,56 @@
+#!/usr/bin/expect -f
+
+set timeout 600
+
+puts "====================================="
+puts "Building Projects on Server"
+puts "====================================="
+
+spawn ssh work@coma.pw15.com
+expect "password:"
+send "T!T@n1130\r"
+
+expect -re "work@.*:~\\$"
+
+# Use Node 20
+send "export NVM_DIR=\"\$HOME/.nvm\" && . \"\$NVM_DIR/nvm.sh\" && nvm use 20\r"
+expect -re "work@.*:~\\$"
+
+# Build frontend
+puts "\n1. Building frontend..."
+send "cd /home/work/www/coma/card-game-frontend\r"
+expect -re "work@.*:coma/card-game-frontend\\$"
+
+send "npm run build\r"
+expect -re "work@.*:coma/card-game-frontend\\$" -timeout 300
+
+# Check BUILD_ID
+send "ls -la .next/BUILD_ID\r"
+expect -re "work@.*:coma/card-game-frontend\\$"
+
+# Build backend
+puts "\n2. Building backend..."
+send "cd /home/work/www/coma/card-game-backend\r"
+expect -re "work@.*:coma/card-game-backend\\$"
+
+send "npm run build\r"
+expect -re "work@.*:coma/card-game-backend\\$" -timeout 300
+
+# Check BUILD_ID
+send "ls -la .next/BUILD_ID\r"
+expect -re "work@.*:coma/card-game-backend\\$"
+
+# Restart PM2
+puts "\n3. Restarting PM2..."
+send "pm2 restart all\r"
+expect -re "work@.*:coma/card-game-backend\\$"
+
+send "pm2 ls\r"
+expect -re "work@.*:coma/card-game-backend\\$"
+
+send "exit\r"
+expect eof
+
+puts "\n====================================="
+puts "Build complete!"
+puts "====================================="

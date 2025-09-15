@@ -1,0 +1,10 @@
+#!/usr/bin/expect -f
+
+set timeout 60
+
+spawn ssh work@coma.pw15.com "pm2 logs card-frontend --lines 30 --nostream"
+expect "password:"
+send "T!T@n1130\r"
+expect eof
+
+puts "\n=== Frontend Error Logs Retrieved ==="

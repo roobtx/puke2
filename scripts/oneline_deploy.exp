@@ -1,0 +1,6 @@
+#!/usr/bin/expect -f
+set timeout 600
+spawn ssh work@coma.pw15.com "bash /home/work/www/coma/scripts/deploy_on_ubuntu.sh"
+expect "password:"
+send "T!T@n1130\r"
+expect eof

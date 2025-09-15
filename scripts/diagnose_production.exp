@@ -1,0 +1,70 @@
+#!/usr/bin/expect -f
+
+set timeout 120
+
+puts "====================================="
+puts "Production Environment Diagnostics"
+puts "====================================="
+
+spawn ssh work@coma.pw15.com
+expect "password:"
+send "T!T@n1130\r"
+
+expect -re "work@.*:~\\$"
+
+# Check PM2 status
+puts "\n1. PM2 Service Status:"
+send "pm2 ls\r"
+expect -re "work@.*:~\\$"
+
+# Check PM2 logs
+puts "\n2. PM2 Error Logs (last 30 lines):"
+send "pm2 logs --lines 30\r"
+expect -re "work@.*:~\\$"
+
+# Check if services are listening on ports
+puts "\n3. Port Status Check:"
+send "netstat -tulpn | grep -E '3401|3402|3403' 2>/dev/null || ss -tulpn | grep -E '3401|3402|3403'\r"
+expect -re "work@.*:~\\$"
+
+# Check if processes are running
+puts "\n4. Node Processes:"
+send "ps aux | grep node | grep -v grep\r"
+expect -re "work@.*:~\\$"
+
+# Check database connectivity
+puts "\n5. Database Check:"
+send "mysql -ucard -pcard123 -e 'SELECT COUNT(*) FROM settings;' card 2>&1\r"
+expect -re "work@.*:~\\$"
+
+# Check Nginx status
+puts "\n6. Nginx Status:"
+send "sudo systemctl status nginx | head -10\r"
+expect "password"
+send "T!T@n1130\r"
+expect -re "work@.*:~\\$"
+
+# Check Nginx error log
+puts "\n7. Nginx Error Log (last 20 lines):"
+send "sudo tail -20 /var/log/nginx/error.log\r"
+expect -re "work@.*:~\\$"
+
+# Check if .next directories exist
+puts "\n8. Build Directories Check:"
+send "ls -la /home/work/www/coma/card-game-frontend/.next/ | head -5\r"
+expect -re "work@.*:~\\$"
+send "ls -la /home/work/www/coma/card-game-backend/.next/ | head -5\r"
+expect -re "work@.*:~\\$"
+
+# Check environment variables
+puts "\n9. Environment Check:"
+send "cd /home/work/www/coma && cat ecosystem.config.js | grep -A2 env:\r"
+expect -re "work@.*:~\\$"
+
+# Exit
+send "exit\r"
+expect eof
+
+puts "\n====================================="
+puts "Diagnostics Complete!"
+puts "====================================="

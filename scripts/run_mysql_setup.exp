@@ -1,0 +1,23 @@
+#!/usr/bin/expect -f
+
+set timeout 120
+
+# Upload the script
+spawn scp /mnt/c/Puke2/scripts/setup_mysql.sh work@coma.pw15.com:/tmp/
+expect "password:"
+send "T!T@n1130\r"
+expect eof
+
+# Run the script
+spawn ssh work@coma.pw15.com "chmod +x /tmp/setup_mysql.sh && /tmp/setup_mysql.sh"
+expect "password:"
+send "T!T@n1130\r"
+expect {
+    "password for work:" {
+        send "T!T@n1130\r"
+        exp_continue
+    }
+    eof
+}
+
+puts "\nMySQL setup script executed!"

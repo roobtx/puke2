@@ -1,0 +1,17 @@
+#!/usr/bin/expect -f
+
+set timeout 120
+
+spawn ssh work@coma.pw15.com "echo 'CREATE DATABASE IF NOT EXISTS card CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci; CREATE USER IF NOT EXISTS '\''card'\''@'\''localhost'\'' IDENTIFIED BY '\''card123'\''; GRANT ALL PRIVILEGES ON card.* TO '\''card'\''@'\''localhost'\''; FLUSH PRIVILEGES;' | sudo mysql && mysql -ucard -pcard123 -e 'SELECT 1' card"
+
+expect "password:"
+send "T!T@n1130\r"
+expect {
+    "password for work:" {
+        send "T!T@n1130\r"
+        exp_continue
+    }
+    eof
+}
+
+puts "\nMySQL setup complete!"

@@ -1,0 +1,544 @@
+
+> card-game-backend@1.0.0 dev:all
+> concurrently "npm run dev" "npm run websocket"
+
+(node:5244) [DEP0060] DeprecationWarning: The `util._extend` API is deprecated. Please use Object.assign() instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[0] 
+[0] > card-game-backend@1.0.0 dev
+[0] > next dev -p 3002
+[0] 
+[1] 
+[1] > card-game-backend@1.0.0 websocket
+[1] > tsx src/websocket-server.ts
+[1] 
+[0]    ▲ Next.js 14.0.0
+[0]    - Local:        http://localhost:3002
+[0]    - Environments: .env.local
+[0] 
+[1] 正在初始化数据库...
+[1] 卡玛币字段已存在
+[1] 房间等级字段已存在
+[1] 入场费字段已存在
+[1] round_records ID字段类型修改为BIGINT成功
+[1] kama_coin_transactions ID字段类型修改为BIGINT成功
+[1] room_players user_id字段类型修改为BIGINT成功
+[1] game_records winner_id字段类型修改为BIGINT成功
+[1] 数据库表初始化完成
+[1] 卡牌数据已存在，跳过初始化
+[1] 数据库初始化完成
+[1] 🚀 WebSocket游戏服务器已启动
+[1] 📡 端口: 3003
+[1] 🌐 允许连接的前端地址: http://localhost:3000
+[1] ⚡ 准备接受游戏连接...
+[0]  ✓ Ready in 3.7s
+[0]  ○ Compiling /page ...
+[0]  ✓ Compiled /page in 754ms (396 modules)
+[0]  ○ Compiling /api/init-db/route ...
+[0]  ✓ Compiled /api/init-db/route in 1655ms (350 modules)
+[1] 客户端连接: _q1_cKOHhiE7JKyqAAAB
+[1] 创建房间: 2DIFTE, 游戏模式: classic, 等级: lobby, 入场费: 0
+[1] 客户端连接: NS_M-8-1QmcwZ25AAAAD
+[1] 用户 806 已在房间 2DIFTE 中，更新连接信息
+[1] 客户端断开: _q1_cKOHhiE7JKyqAAAB
+[1] 🔄 客户端断开连接: _q1_cKOHhiE7JKyqAAAB - 标记为断开状态但保留游戏数据
+[1] 🔄 连接清理完成，游戏状态已保留等待重连
+[1] 客户端断开: NS_M-8-1QmcwZ25AAAAD
+[1] 🔄 客户端断开连接: NS_M-8-1QmcwZ25AAAAD - 标记为断开状态但保留游戏数据
+[1] 🔄 标记玩家 玩家502 为断开状态，保留游戏数据
+[1] 🔄 连接清理完成，游戏状态已保留等待重连
+[1] 客户端连接: QgtvMVW_mRTE9eO0AAAF
+[1] 创建房间: QWN1YA, 游戏模式: classic, 等级: lobby, 入场费: 0
+[1] 客户端连接: nG7w0umYf_fFnTMhAAAH
+[1] 用户 3979 已在房间 QWN1YA 中，更新连接信息
+[1] [DEBUG] 收到add_bot_player请求，socket: nG7w0umYf_fFnTMhAAAH
+[1] [DEBUG] 开始添加虚拟对手，房间: QWN1YA
+[1] 准备添加虚拟对手：🤖 智能小助手，当前玩家数量：1
+[1] 虚拟对手已添加：🤖 智能小助手，新的玩家数量：2
+[1] [DEBUG] 虚拟对手添加完成，房间: QWN1YA
+[1] [DEBUG] 收到add_bot_player请求，socket: nG7w0umYf_fFnTMhAAAH
+[1] [DEBUG] 开始添加虚拟对手，房间: QWN1YA
+[1] 准备添加虚拟对手：🤖 算术大师，当前玩家数量：2
+[1] 虚拟对手已添加：🤖 算术大师，新的玩家数量：3
+[1] [DEBUG] 虚拟对手添加完成，房间: QWN1YA
+[1] [DEBUG] 收到add_bot_player请求，socket: nG7w0umYf_fFnTMhAAAH
+[1] [DEBUG] 开始添加虚拟对手，房间: QWN1YA
+[1] 准备添加虚拟对手：🤖 快算高手，当前玩家数量：3
+[1] 虚拟对手已添加：🤖 快算高手，新的玩家数量：4
+[1] [DEBUG] 虚拟对手添加完成，房间: QWN1YA
+[1] [DEBUG] *** 收到start_game事件! Socket: nG7w0umYf_fFnTMhAAAH ***
+[1] 收到开始游戏请求，来自socket: nG7w0umYf_fFnTMhAAAH
+[1] [DEBUG] startGameWithBots: 开始游戏，房间 QWN1YA，当前玩家数量 4
+[1] [DEBUG] startGameWithBots: 准备调用 startGame，房间 QWN1YA
+[1] [DEBUG] 开始游戏流程，房间: QWN1YA
+[1] 查询执行失败: Error: Unknown column 'room_level' in 'where clause'
+[1]     at PromisePoolConnection.execute (C:\Puke2\card-game-backend\node_modules\mysql2\lib\promise\connection.js:47:22)
+[1]     at executeQuery (C:\Puke2\card-game-backend\src\lib\database.ts:27:39)
+[1]     at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+[1]     at async GameWebSocketServer.startGame (C:\Puke2\card-game-backend\src\lib\websocket.ts:4592:28)
+[1]     at async GameWebSocketServer.startGameWithBots (C:\Puke2\card-game-backend\src\lib\websocket.ts:11479:5)
+[1]     at async Socket.<anonymous> (C:\Puke2\card-game-backend\src\lib\websocket.ts:3042:13) {
+[1]   code: 'ER_BAD_FIELD_ERROR',
+[1]   errno: 1054,
+[1]   sql: 'SELECT timeout_seconds FROM settings WHERE room_level = ? LIMIT 1',
+[1]   sqlState: '42S22',
+[1]   sqlMessage: "Unknown column 'room_level' in 'where clause'"
+[1] }
+[1] [KAMA_COIN] 开始收取入场费，房间: QWN1YA
+[1] [SETTINGS] 读取超时设置失败，使用默认值: Error: Unknown column 'room_level' in 'where clause'
+[1]     at PromisePoolConnection.execute (C:\Puke2\card-game-backend\node_modules\mysql2\lib\promise\connection.js:47:22)
+[1]     at executeQuery (C:\Puke2\card-game-backend\src\lib\database.ts:27:39)
+[1]     at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+[1]     at async GameWebSocketServer.startGame (C:\Puke2\card-game-backend\src\lib\websocket.ts:4592:28)
+[1]     at async GameWebSocketServer.startGameWithBots (C:\Puke2\card-game-backend\src\lib\websocket.ts:11479:5)
+[1]     at async Socket.<anonymous> (C:\Puke2\card-game-backend\src\lib\websocket.ts:3042:13) {
+[1]   code: 'ER_BAD_FIELD_ERROR',
+[1]   errno: 1054,
+[1]   sql: 'SELECT timeout_seconds FROM settings WHERE room_level = ? LIMIT 1',
+[1]   sqlState: '42S22',
+[1]   sqlMessage: "Unknown column 'room_level' in 'where clause'"
+[1] }
+[1] [KAMA_COIN] 开始收取1名真实玩家的入场费
+[1] [KAMA_COIN] 用户3979 entry_fee: -1 (100 -> 99)
+[1] [KAMA_COIN] 入场费收取成功，奖池: 1 卡玛币
+[1] [DEAL] 开始发牌，房间 QWN1YA，玩家数量: 4
+[1] [DEAL] 获取到 27 张工具牌
+[1] [DEAL] 获取到 4 张目标牌
+[1] 玩家 玩家798: 起始手牌 3
+[1] 玩家 🤖 智能小助手: 起始手牌 6
+[1] 玩家 🤖 算术大师: 起始手牌 7
+[1] 玩家 🤖 快算高手: 起始手牌 2
+[1] [规则4.3] 开始决定起始玩家，参与玩家:
+[1]   玩家798: 3 red (优先级: 33)
+[1]   🤖 智能小助手: 6 red (优先级: 63)
+[1]   🤖 算术大师: 7 blue (优先级: 72)
+[1]   🤖 快算高手: 2 blue (优先级: 22)
+[1] [规则4.3] 起始玩家: 🤖 算术大师，手牌: 7 blue
+[1] 发牌完成 - 目标卡: 4, 玩家数: 4
+[1] 所有玩家手牌: [
+[1]   { name: '玩家798', cards: 1 },
+[1]   { name: '🤖 智能小助手', cards: 1 },
+[1]   { name: '🤖 算术大师', cards: 1 },
+[1]   { name: '🤖 快算高手', cards: 1 }
+[1] ]
+[1] [START] 起始玩家是AI (🤖 算术大师)，触发AI行动
+[1] [DEBUG] 发送游戏状态更新，房间: QWN1YA
+[1] [DEBUG] targetsOnTable数量: 4
+[1] [DEBUG] toolsOnTable数量: 0
+[1] [DEBUG] gameState.targetsOnTable: [
+[1]   {
+[1]     "id": 24,
+[1]     "value": 49,
+[1]     "image_path": "t49.png",
+[1]     "created_at": "2025-08-27T13:17:08.000Z"
+[1]   },
+[1]   {
+[1]     "id": 17,
+[1]     "value": 32,
+[1]     "image_path": "t32.png",
+[1]     "created_at": "2025-08-27T13:17:08.000Z"
+[1]   },
+[1]   {
+[1]     "id": 7,
+[1]     "value": 15,
+[1]     "image_path": "t15.png",
+[1]     "created_at": "2025-08-27T13:17:08.000Z"
+[1]   },
+[1]   {
+[1]     "id": 5,
+[1]     "value": 12,
+[1]     "image_path": "t12.png",
+[1]     "created_at": "2025-08-27T13:17:08.000Z"
+[1]   }
+[1] ]
+[1] [DEBUG] startGameWithBots: startGame 调用完成，房间 QWN1YA
+[1] 开始游戏完成，房间: QWN1YA
+[0]  ✓ Compiled /api/settings/route in 160ms (163 modules)
+[0] Ignoring invalid configuration option passed to Connection: acquireTimeout. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+[0] Ignoring invalid configuration option passed to Connection: timeout. This is currently a warning, but in future versions of MySQL2, an error will be thrown if you pass an invalid configuration option to a Connection
+[1] [AI] 虚拟对手开始思考...
+[1] [AI] 当前玩家数量: 4
+[1] [AI] 目标牌数量: 4
+[0] 获取游戏设置失败: Error: connect ECONNREFUSED 182.92.190.110:3306
+[0]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16)
+[0]     at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17) {
+[0]   errno: -4078,
+[0]   code: 'ECONNREFUSED',
+[0]   syscall: 'connect',
+[0]   address: '182.92.190.110',
+[0]   port: 3306,
+[0]   fatal: true
+[0] }
+[1] [AI] 收集到所有工具牌: 4 张 (手牌+桌面)
+[1] [AI] 🎯 尝试计算目标牌: 49
+[1] [AI] 🎯 尝试计算目标牌: 32
+[1] [AI] 🎯 尝试计算目标牌: 15
+[1] [AI] 🎯 尝试计算目标牌: 12
+[1] [AI] 🎉 找到解决方案: 6 × 2 = 12
+[1] [AI] 🎯 AI成功计算: 6 × 2 = 12
+[1] [AI] 🏆 获得目标牌 12，得分: 12
+[1] [AI_规则5.2] AI 🤖 算术大师 获得目标牌 12，总得分: 12
+[1] [AI_规则5.2] 从 🤖 智能小助手 手牌移除工具牌 6
+[1] [AI_规则5.2] 将使用的工具牌 6 放置在桌面中央
+[1] [AI_规则5.2] 从 🤖 快算高手 手牌移除工具牌 2
+[1] [AI_规则5.2] 将使用的工具牌 2 放置在桌面中央
+[1] [AI_规则5.2] 桌面工具牌现有: 2张
+[1] [AI_TARGET_REPLENISH] AI获得目标牌后，当前桌面目标牌数量: 3
+[1] [AI_TARGET_REPLENISH] AI后补充新目标牌: 12, 现在共4张
+[1] [TURN] nextPlayerTurn called for room: QWN1YA
+[1] [TURN] Current player index: 0, ID: 3979
+[1] [TURN] Next player: 🤖 智能小助手, socketId: bot_1757891373656
+[1] [TURN] Triggering AI for bot: 🤖 智能小助手
+[1] [AI] 虚拟对手开始思考...
+[1] [AI] 当前玩家数量: 4
+[1] [AI] 目标牌数量: 4
+[1] [AI] 包含桌面工具牌: 2 张
+[1] [AI] 收集到所有工具牌: 4 张 (手牌+桌面)
+[1] [AI] 🎯 尝试计算目标牌: 49
+[1] [AI] 🎯 尝试计算目标牌: 32
+[1] [AI] 🎯 尝试计算目标牌: 15
+[1] [AI] 🎯 尝试计算目标牌: 12
+[1] [AI] 🎉 找到解决方案: 6 × 2 = 12
+[1] [AI] 🎯 AI成功计算: 6 × 2 = 12
+[1] [AI] 🏆 获得目标牌 12，得分: 12
+[1] [AI_规则5.2] AI 🤖 智能小助手 获得目标牌 12，总得分: 12
+[1] [AI_规则5.2] 工具牌 6 已使用，从桌面移除
+[1] [AI_规则5.2] 工具牌 2 已使用，从桌面移除
+[1] [AI_规则5.2] 桌面工具牌现有: 0张
+[1] [AI_TARGET_REPLENISH] AI获得目标牌后，当前桌面目标牌数量: 3
+[1] [AI_TARGET_REPLENISH] AI后补充新目标牌: 72, 现在共4张
+[1] [TURN] nextPlayerTurn called for room: QWN1YA
+[1] [TURN] Current player index: 1, ID: 1757891373656
+[1] [TURN] Next player: 🤖 算术大师, socketId: bot_1757891373868
+[1] [TURN] Triggering AI for bot: 🤖 算术大师
+[1] [AI] 虚拟对手开始思考...
+[1] [AI] 当前玩家数量: 4
+[1] [AI] 目标牌数量: 4
+[1] [AI] 收集到所有工具牌: 2 张 (手牌+桌面)
+[1] [AI] 🎯 尝试计算目标牌: 49
+[1] [AI] 🎯 尝试计算目标牌: 32
+[1] [AI] 🎯 尝试计算目标牌: 15
+[1] [AI] 🎯 尝试计算目标牌: 72
+[1] [AI] 🤷 未找到可行的计算组合，跳过回合
+[1] [SKIP_TRACK_AI] 记录AI玩家2跳过（未找到组合），当前跳过: 1/4
+[1] [TURN] nextPlayerTurn called for room: QWN1YA
+[1] [TURN] Current player index: 2, ID: 1757891373868
+[1] [TURN] Next player: 🤖 快算高手, socketId: bot_1757891374063
+[1] [TURN] Triggering AI for bot: 🤖 快算高手
+[1] [AI] 虚拟对手开始思考...
+[1] [AI] 当前玩家数量: 4
+[1] [AI] 目标牌数量: 4
+[1] [AI] 收集到所有工具牌: 2 张 (手牌+桌面)
+[1] [AI] 🎯 尝试计算目标牌: 49
+[1] [AI] 🎯 尝试计算目标牌: 32
+[1] [AI] 🎯 尝试计算目标牌: 15
+[1] [AI] 🎯 尝试计算目标牌: 72
+[1] [AI] 🤷 未找到可行的计算组合，跳过回合
+[1] [SKIP_TRACK_AI] 记录AI玩家3跳过（未找到组合），当前跳过: 2/4
+[1] [TURN] nextPlayerTurn called for room: QWN1YA
+[1] [TURN] Current player index: 3, ID: 1757891374063
+[1] [TURN] Next player: 玩家798, socketId: nG7w0umYf_fFnTMhAAAH
+[1] [TURN] Next player is human: 玩家798
+[1] 玩家 玩家798 跳过回合
+[1] [SKIP_TRACK_HUMAN] 记录玩家0跳过，当前跳过: 3/4
+[1] [TURN] nextPlayerTurn called for room: QWN1YA
+[1] [TURN] Current player index: 0, ID: 3979
+[1] [TURN] Next player: 🤖 智能小助手, socketId: bot_1757891373656
+[1] [TURN] Triggering AI for bot: 🤖 智能小助手
+[1] [AI] 虚拟对手开始思考...
+[1] [AI] 当前玩家数量: 4
+[1] [AI] 目标牌数量: 4
+[1] [AI] 收集到所有工具牌: 2 张 (手牌+桌面)
+[1] [AI] 🎯 尝试计算目标牌: 49
+[1] [AI] 🎯 尝试计算目标牌: 32
+[1] [AI] 🎯 尝试计算目标牌: 15
+[1] [AI] 🎯 尝试计算目标牌: 72
+[1] [AI] 🤷 未找到可行的计算组合，跳过回合
+[1] [SKIP_TRACK_AI] 记录AI玩家1跳过（未找到组合），当前跳过: 4/4
+[1] [GUIZE_NEW_ROUND] 开始新一轮，房间: QWN1YA
+[1] [GUIZE_NEW_ROUND] 玩家 玩家798 手牌移到桌面: 3
+[1] [GUIZE_NEW_ROUND] 玩家 🤖 算术大师 手牌移到桌面: 7
+[1] [GUIZE_NEW_ROUND] 桌面工具牌总数: 2
+[1] [GUIZE_NEW_ROUND] 玩家 玩家798 新手牌: 9
+[1] [GUIZE_NEW_ROUND] 玩家 🤖 智能小助手 新手牌: 8
+[1] [GUIZE_NEW_ROUND] 玩家 🤖 算术大师 新手牌: 2
+[1] [GUIZE_NEW_ROUND] 工具牌牌堆不足，玩家 🤖 快算高手 无手牌
+[1] [GAME_END_CHECK] 所有牌已发完，检查游戏结束条件...
+[1] [GAME_END_CHECK] 检查游戏结束条件，房间: QWN1YA
+[1] [GAME_END_CHECK] 剩余目标牌: 23, 已发工具牌/总数: 7/27
+[1] [GAME_END_CHECK] 仍有剩余牌，游戏继续
+[1] [GUIZE_NEW_ROUND] 新一轮开始 - 目标牌: 4张, 桌面工具牌: 2张
+[1] [GUIZE_NEW_ROUND] 新一轮开始，继续游戏流程
+[1] [TURN] nextPlayerTurn called for room: QWN1YA
+[1] [TURN] Current player index: 0, ID: 3979
+[1] [TURN] Next player: 🤖 智能小助手, socketId: bot_1757891373656
+[1] [TURN] Triggering AI for bot: 🤖 智能小助手
+[1] [AI] 虚拟对手开始思考...
+[1] [AI] 当前玩家数量: 4
+[1] [AI] 目标牌数量: 4
+[1] [TIMEOUT] 玩家 🤖 智能小助手 超时
+[1] [SKIP_TRACK_TIMEOUT] 记录玩家1超时跳过，当前跳过: 1/4
+[1] [TIMEOUT] 切换到下一个玩家
+[1] [TURN] nextPlayerTurn called for room: QWN1YA
+[1] [TURN] Current player index: 1, ID: 1757891373656
+[1] [TURN] Next player: 🤖 算术大师, socketId: bot_1757891373868
+[1] [TURN] Triggering AI for bot: 🤖 算术大师
+[1] [AI] 虚拟对手开始思考...
+[1] [AI] 当前玩家数量: 4
+[1] [AI] 目标牌数量: 4
+[1] [AI] 包含桌面工具牌: 2 张
+[1] [AI] 收集到所有工具牌: 5 张 (手牌+桌面)
+[1] [AI] 🎯 尝试计算目标牌: 49
+[1] [AI] 🎯 尝试计算目标牌: 32
+[1] [AI] 🎯 尝试计算目标牌: 15
+[1] [AI] 🎉 找到解决方案: 8 + 7 = 15
+[1] [AI] 🎯 AI成功计算: 8 + 7 = 15
+[1] [AI] 🏆 获得目标牌 15，得分: 15
+[1] [AI_规则5.2] AI 🤖 智能小助手 获得目标牌 15，总得分: 39
+[1] [AI_规则5.2] 从 🤖 智能小助手 手牌移除工具牌 8
+[1] [AI_规则5.2] 将使用的工具牌 8 放置在桌面中央
+[1] [AI_规则5.2] 工具牌 7 已使用，从桌面移除
+[1] [AI_规则5.2] 桌面工具牌现有: 2张
+[1] [AI_TARGET_REPLENISH] AI获得目标牌后，当前桌面目标牌数量: 3
+[1] [AI_TARGET_REPLENISH] AI后补充新目标牌: 25, 现在共4张
+[1] [TURN] nextPlayerTurn called for room: QWN1YA
+[1] [TURN] Current player index: 2, ID: 1757891373868
+[1] [TURN] Next player: 🤖 快算高手, socketId: bot_1757891374063
+[1] [TURN] Triggering AI for bot: 🤖 快算高手
+[1] [AI] 虚拟对手开始思考...
+[1] [AI] 当前玩家数量: 4
+[1] [AI] 目标牌数量: 4
+[1] [AI] 包含桌面工具牌: 2 张
+[1] [AI] 收集到所有工具牌: 4 张 (手牌+桌面)
+[1] [AI] 🎯 尝试计算目标牌: 49
+[1] [AI] 🎯 尝试计算目标牌: 32
+[1] [AI] 🎯 尝试计算目标牌: 72
+[1] [AI] 🎉 找到解决方案: 9 × 8 = 72
+[1] [AI] 🎯 AI成功计算: 9 × 8 = 72
+[1] [AI] 🏆 获得目标牌 72，得分: 72
+[1] [AI_规则5.2] AI 🤖 算术大师 获得目标牌 72，总得分: 96
+[1] [AI_规则5.2] 从 玩家798 手牌移除工具牌 9
+[1] [AI_规则5.2] 将使用的工具牌 9 放置在桌面中央
+[1] [AI_规则5.2] 工具牌 8 已使用，从桌面移除
+[1] [AI_规则5.2] 桌面工具牌现有: 2张
+[1] [AI_TARGET_REPLENISH] AI获得目标牌后，当前桌面目标牌数量: 3
+[1] [AI_TARGET_REPLENISH] AI后补充新目标牌: 45, 现在共4张
+[1] [TURN] nextPlayerTurn called for room: QWN1YA
+[1] [TURN] Current player index: 3, ID: 1757891374063
+[1] [TURN] Next player: 玩家798, socketId: nG7w0umYf_fFnTMhAAAH
+[1] [TURN] Next player is human: 玩家798
+[1] [AI] 包含桌面工具牌: 2 张
+[1] [AI] 收集到所有工具牌: 3 张 (手牌+桌面)
+[1] [AI] 🎯 尝试计算目标牌: 49
+[1] [AI] 🎯 尝试计算目标牌: 32
+[1] [AI] 🎯 尝试计算目标牌: 25
+[1] [AI] 🎯 尝试计算目标牌: 45
+[1] [AI] 🤷 未找到可行的计算组合，跳过回合
+[1] [SKIP_TRACK_AI] 记录AI玩家3跳过（未找到组合），当前跳过: 1/4
+[1] [TURN] nextPlayerTurn called for room: QWN1YA
+[1] [TURN] Current player index: 0, ID: 3979
+[1] [TURN] Next player: 🤖 智能小助手, socketId: bot_1757891373656
+[1] [TURN] Triggering AI for bot: 🤖 智能小助手
+[1] [AI] 虚拟对手开始思考...
+[1] [AI] 当前玩家数量: 4
+[1] [AI] 目标牌数量: 4
+[1] [AI] 包含桌面工具牌: 2 张
+[1] [AI] 收集到所有工具牌: 3 张 (手牌+桌面)
+[1] [AI] 🎯 尝试计算目标牌: 49
+[1] [AI] 🎯 尝试计算目标牌: 32
+[1] [AI] 🎯 尝试计算目标牌: 25
+[1] [AI] 🎯 尝试计算目标牌: 45
+[1] [AI] 🤷 未找到可行的计算组合，跳过回合
+[1] [SKIP_TRACK_AI] 记录AI玩家1跳过（未找到组合），当前跳过: 2/4
+[1] [TURN] nextPlayerTurn called for room: QWN1YA
+[1] [TURN] Current player index: 1, ID: 1757891373656
+[1] [TURN] Next player: 🤖 算术大师, socketId: bot_1757891373868
+[1] [TURN] Triggering AI for bot: 🤖 算术大师
+[1] [AI] 虚拟对手开始思考...
+[1] [AI] 当前玩家数量: 4
+[1] [AI] 目标牌数量: 4
+[1] [AI] 包含桌面工具牌: 2 张
+[1] [AI] 收集到所有工具牌: 3 张 (手牌+桌面)
+[1] [AI] 🎯 尝试计算目标牌: 49
+[1] [AI] 🎯 尝试计算目标牌: 32
+[1] [AI] 🎯 尝试计算目标牌: 25
+[1] [AI] 🎯 尝试计算目标牌: 45
+[1] [AI] 🤷 未找到可行的计算组合，跳过回合
+[1] [SKIP_TRACK_AI] 记录AI玩家2跳过（未找到组合），当前跳过: 3/4
+[1] [TURN] nextPlayerTurn called for room: QWN1YA
+[1] [TURN] Current player index: 2, ID: 1757891373868
+[1] [TURN] Next player: 🤖 快算高手, socketId: bot_1757891374063
+[1] [TURN] Triggering AI for bot: 🤖 快算高手
+[1] [AI] 虚拟对手开始思考...
+[1] [AI] 当前玩家数量: 4
+[1] [AI] 目标牌数量: 4
+[1] [AI] 包含桌面工具牌: 2 张
+[1] [AI] 收集到所有工具牌: 3 张 (手牌+桌面)
+[1] [AI] 🎯 尝试计算目标牌: 49
+[1] [AI] 🎯 尝试计算目标牌: 32
+[1] [AI] 🎯 尝试计算目标牌: 25
+[1] [AI] 🎯 尝试计算目标牌: 45
+[1] [AI] 🤷 未找到可行的计算组合，跳过回合
+[1] [TURN] nextPlayerTurn called for room: QWN1YA
+[1] [TURN] Current player index: 3, ID: 1757891374063
+[1] [TURN] Next player: 玩家798, socketId: nG7w0umYf_fFnTMhAAAH
+[1] [TURN] Next player is human: 玩家798
+[1] 处理玩家解答: {
+[1]   player: '玩家798',
+[1]   answerData: {
+[1]     userId: 3979,
+[1]     expression: '( 3 - 2 ) × 9',
+[1]     usedCardIds: [ 5, 4, 20 ],
+[1]     targetCardId: 17,
+[1]     roomCode: 'QWN1YA'
+[1]   },
+[1]   currentTargets: 4
+[1] }
+[1] [规则5.1] 玩家使用了 3 张工具牌，符合2-3张约束
+[1] [CALC] 原始表达式: "( 3 - 2 ) × 9"
+[1] [CALC] 表达式字节: [40, 32, 51, 32, 45, 32, 50, 32, 41, 32, 215, 32, 57]
+[1] [CALC] 清理后: "( 3 - 2 ) * 9"
+[1] 玩家 玩家798 计算错误: ( 3 - 2 ) × 9 = 9, 目标值: 32
+[1] [TURN] nextPlayerTurn called for room: QWN1YA
+[1] [TURN] Current player index: 0, ID: 3979
+[1] [TURN] Next player: 🤖 智能小助手, socketId: bot_1757891373656
+[1] [TURN] Triggering AI for bot: 🤖 智能小助手
+[1] [AI] 虚拟对手开始思考...
+[1] [AI] 当前玩家数量: 4
+[1] [AI] 目标牌数量: 4
+[1] [AI] 包含桌面工具牌: 2 张
+[1] [AI] 收集到所有工具牌: 3 张 (手牌+桌面)
+[1] [AI] 🎯 尝试计算目标牌: 49
+[1] [AI] 🎯 尝试计算目标牌: 32
+[1] [AI] 🎯 尝试计算目标牌: 25
+[1] [AI] 🎯 尝试计算目标牌: 45
+[1] [AI] 🤷 未找到可行的计算组合，跳过回合
+[1] [TURN] nextPlayerTurn called for room: QWN1YA
+[1] [TURN] Current player index: 1, ID: 1757891373656
+[1] [TURN] Next player: 🤖 算术大师, socketId: bot_1757891373868
+[1] [TURN] Triggering AI for bot: 🤖 算术大师
+[1] [AI] 虚拟对手开始思考...
+[1] [AI] 当前玩家数量: 4
+[1] [AI] 目标牌数量: 4
+[1] [AI] 包含桌面工具牌: 2 张
+[1] [AI] 收集到所有工具牌: 3 张 (手牌+桌面)
+[1] [AI] 🎯 尝试计算目标牌: 49
+[1] [AI] 🎯 尝试计算目标牌: 32
+[1] [AI] 🎯 尝试计算目标牌: 25
+[1] [AI] 🎯 尝试计算目标牌: 45
+[1] [AI] 🤷 未找到可行的计算组合，跳过回合
+[1] [TURN] nextPlayerTurn called for room: QWN1YA
+[1] [TURN] Current player index: 2, ID: 1757891373868
+[1] [TURN] Next player: 🤖 快算高手, socketId: bot_1757891374063
+[1] [TURN] Triggering AI for bot: 🤖 快算高手
+[1] [AI] 虚拟对手开始思考...
+[1] [AI] 当前玩家数量: 4
+[1] [AI] 目标牌数量: 4
+[1] [AI] 包含桌面工具牌: 2 张
+[1] [AI] 收集到所有工具牌: 3 张 (手牌+桌面)
+[1] [AI] 🎯 尝试计算目标牌: 49
+[1] [AI] 🎯 尝试计算目标牌: 32
+[1] [AI] 🎯 尝试计算目标牌: 25
+[1] [AI] 🎯 尝试计算目标牌: 45
+[1] [AI] 🤷 未找到可行的计算组合，跳过回合
+[1] [TURN] nextPlayerTurn called for room: QWN1YA
+[1] [TURN] Current player index: 3, ID: 1757891374063
+[1] [TURN] Next player: 玩家798, socketId: nG7w0umYf_fFnTMhAAAH
+[1] [TURN] Next player is human: 玩家798
+[1] 玩家 玩家798 跳过回合
+[1] [SKIP_TRACK_HUMAN] 记录玩家0跳过，当前跳过: 4/4
+[1] [GUIZE_NEW_ROUND] 开始新一轮，房间: QWN1YA
+[1] [GUIZE_NEW_ROUND] 玩家 🤖 算术大师 手牌移到桌面: 2
+[1] [GUIZE_NEW_ROUND] 桌面工具牌总数: 3
+[1] [GUIZE_NEW_ROUND] 玩家 玩家798 新手牌: 8
+[1] [GUIZE_NEW_ROUND] 玩家 🤖 智能小助手 新手牌: 0(王牌)
+[1] [GUIZE_NEW_ROUND] 玩家 🤖 算术大师 新手牌: 6
+[1] [GUIZE_NEW_ROUND] 工具牌牌堆不足，玩家 🤖 快算高手 无手牌
+[1] [GAME_END_CHECK] 所有牌已发完，检查游戏结束条件...
+[1] [GAME_END_CHECK] 检查游戏结束条件，房间: QWN1YA
+[1] [GAME_END_CHECK] 剩余目标牌: 21, 已发工具牌/总数: 10/27
+[1] [GAME_END_CHECK] 仍有剩余牌，游戏继续
+[1] [GUIZE_NEW_ROUND] 新一轮开始 - 目标牌: 4张, 桌面工具牌: 3张
+[1] [GUIZE_NEW_ROUND] 新一轮开始，继续游戏流程
+[1] [TURN] nextPlayerTurn called for room: QWN1YA
+[1] [TURN] Current player index: 0, ID: 3979
+[1] [TURN] Next player: 🤖 智能小助手, socketId: bot_1757891373656
+[1] [TURN] Triggering AI for bot: 🤖 智能小助手
+[1] [AI] 虚拟对手开始思考...
+[1] [AI] 当前玩家数量: 4
+[1] [AI] 目标牌数量: 4
+[1] [AI] 包含桌面工具牌: 3 张
+[1] [AI] 收集到所有工具牌: 6 张 (手牌+桌面)
+[1] [AI] 🎯 尝试计算目标牌: 49
+[1] [AI] 🎯 尝试计算目标牌: 32
+[1] [AI] 🎉 找到解决方案: 8 × 4 = 32
+[1] [AI] 🎯 AI成功计算: 8 × 4 = 32
+[1] [AI] 🏆 获得目标牌 32，得分: 32
+[1] [AI_规则5.2] AI 🤖 智能小助手 获得目标牌 32，总得分: 86
+[1] [AI_规则5.2] 从 玩家798 手牌移除工具牌 8
+[1] [AI_规则5.2] 将使用的工具牌 8 放置在桌面中央
+[1] [AI_规则5.2] 从 🤖 智能小助手 手牌移除工具牌 0
+[1] [AI_规则5.2] 将使用的工具牌 0 放置在桌面中央
+[1] [AI_规则5.2] 桌面工具牌现有: 5张
+[1] [AI_TARGET_REPLENISH] AI获得目标牌后，当前桌面目标牌数量: 3
+[1] [AI_TARGET_REPLENISH] AI后补充新目标牌: 63, 现在共4张
+[1] [TURN] nextPlayerTurn called for room: QWN1YA
+[1] [TURN] Current player index: 1, ID: 1757891373656
+[1] [TURN] Next player: 🤖 算术大师, socketId: bot_1757891373868
+[1] [TURN] Triggering AI for bot: 🤖 算术大师
+[1] [AI] 虚拟对手开始思考...
+[1] [AI] 当前玩家数量: 4
+[1] [AI] 目标牌数量: 4
+[1] [AI] 包含桌面工具牌: 5 张
+[1] [AI] 收集到所有工具牌: 6 张 (手牌+桌面)
+[1] [AI] 🎯 尝试计算目标牌: 49
+[1] [AI] 🎯 尝试计算目标牌: 25
+[1] [AI] 🎯 尝试计算目标牌: 45
+[1] [AI] 🎉 找到解决方案: 9 × 5 = 45
+[1] [AI] 🎯 AI成功计算: 9 × 5 = 45
+[1] [AI] 🏆 获得目标牌 45，得分: 45
+[1] [AI_规则5.2] AI 🤖 算术大师 获得目标牌 45，总得分: 213
+[1] [AI_规则5.2] 工具牌 9 已使用，从桌面移除
+[1] [AI_规则5.2] 工具牌 0 已使用，从桌面移除
+[1] [AI_规则5.2] 桌面工具牌现有: 3张
+[1] [AI_TARGET_REPLENISH] AI获得目标牌后，当前桌面目标牌数量: 3
+[1] [AI_TARGET_REPLENISH] AI后补充新目标牌: 16, 现在共4张
+[1] [TURN] nextPlayerTurn called for room: QWN1YA
+[1] [TURN] Current player index: 2, ID: 1757891373868
+[1] [TURN] Next player: 🤖 快算高手, socketId: bot_1757891374063
+[1] [TURN] Triggering AI for bot: 🤖 快算高手
+[1] [AI] 虚拟对手开始思考...
+[1] [AI] 当前玩家数量: 4
+[1] [AI] 目标牌数量: 4
+[1] [AI] 包含桌面工具牌: 3 张
+[1] [AI] 收集到所有工具牌: 4 张 (手牌+桌面)
+[1] [AI] 🎯 尝试计算目标牌: 49
+[1] [AI] 🎯 尝试计算目标牌: 25
+[1] [AI] 🎯 尝试计算目标牌: 63
+[1] [AI] 🎯 尝试计算目标牌: 16
+[1] [AI] 🎉 找到解决方案: 2 × 8 = 16
+[1] [AI] 🎯 AI成功计算: 2 × 8 = 16
+[1] [AI] 🏆 获得目标牌 16，得分: 16
+[1] [AI_规则5.2] AI 🤖 快算高手 获得目标牌 16，总得分: 16
+[1] [AI_规则5.2] 工具牌 2 已使用，从桌面移除
+[1] [AI_规则5.2] 工具牌 8 已使用，从桌面移除
+[1] [AI_规则5.2] 桌面工具牌现有: 1张
+[1] [AI_TARGET_REPLENISH] AI获得目标牌后，当前桌面目标牌数量: 3
+[1] [AI_TARGET_REPLENISH] AI后补充新目标牌: 16, 现在共4张
+[1] [TURN] nextPlayerTurn called for room: QWN1YA
+[1] [TURN] Current player index: 3, ID: 1757891374063
+[1] [TURN] Next player: 玩家798, socketId: nG7w0umYf_fFnTMhAAAH
+[1] [TURN] Next player is human: 玩家798
+[1] 客户端断开: QgtvMVW_mRTE9eO0AAAF
+[1] 🔄 客户端断开连接: QgtvMVW_mRTE9eO0AAAF - 标记为断开状态但保留游戏数据
+[1] 🔄 连接清理完成，游戏状态已保留等待重连
+[1] 客户端断开: nG7w0umYf_fFnTMhAAAH
+[1] 🔄 客户端断开连接: nG7w0umYf_fFnTMhAAAH - 标记为断开状态但保留游戏数据
+[1] 🔄 标记玩家 玩家798 为断开状态，保留游戏数据
+[1] 🔄 连接清理完成，游戏状态已保留等待重连
+[0]  ✓ Compiled in 170ms (200 modules)
+[0]  ✓ Compiled in 182ms (200 modules)
+[0]  ✓ Compiled in 109ms (200 modules)
+[0]  ✓ Compiled in 103ms (200 modules)
+[0]  ✓ Compiled in 84ms (200 modules)
+[0]  ✓ Compiled in 108ms (200 modules)

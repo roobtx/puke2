@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>俯视视角 3D发牌动画</title>
+<style>
+    /* 全局样式和背景 */
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: radial-gradient(circle, #8a6a4a, #6b4f3a);
+        font-family: sans-serif;
+        overflow: hidden;
+    }
+
+    /* 1. 3D场景容器：设置全局透视 */
+    .scene {
+        width: 1000px;
+        height: 800px;
+        perspective: 2000px; /* 关键：设置3D舞台的透视强度 */
+    }
+
+    /* 2. 牌桌：在3D场景中倾斜 */
+    .table {
+        width: 100%;
+        height: 100%;
+        background: #2a5a3a;
+        border-radius: 100px;
+        position: relative;
+        box-shadow: 0 80px 100px rgba(0,0,0,0.5);
+        /* 关键：让牌桌向前倾斜45度，形成俯视视角 */
+        transform-style: preserve-3d;
+        transform: rotateX(45deg);
+    }
+
+    /* 牌堆容器 */
+    .deck {
+        position: absolute;
+        width: 100px;
+        height: 150px;
+        top: 50%;
+        left: 50%;
+        /* 关键：让牌堆也继承3D空间，并稍微抬起以产生阴影 */
+        transform: translate(-50%, -50%) translateZ(5px);
+        transform-style: preserve-d;
+    }
+
+    /* 单张卡牌的样式 */
+    .card {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        border-radius: 8px;
+        background-color: #f0f0f0;
+        border: 2px solid #fff;
+        box-sizing: border-box;
+        background-image:
+            linear-gradient(45deg, #d44 25%, transparent 25%),
+            linear-gradient(-45deg, #d44 25%, transparent 25%),
+            linear-gradient(45deg, transparent 75%, #d44 75%),
+            linear-gradient(-45deg, transparent 75%, #d44 75%);
+        background-size: 20px 20px;
+        background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+        background-color: #fff;
+        box-shadow: 0 0 10px rgba(0,0,0,0.5);
+        
+        /* 动画属性 */
+        animation-duration: 0.8s;
+        animation-timing-function: cubic-bezier(0.3, 1, 0.4, 1); /* 优化缓动函数 */
+        animation-fill-mode: forwards;
+    }
+
+    /* --- Keyframes 动画定义 (已针对俯视视角优化) --- */
+
+    /* 1. 发给当前玩家 (下方) */
+    @keyframes deal-to-bottom {
+        0% {
+            transform: translateZ(5px);
+        }
+        40% { /* 动画中途，向上飞起 */
+            transform: translateZ(200px) rotateX(-20deg);
+        }
+        100% { /* 最终位置：飞到玩家面前，并调整角度使其正对玩家 */
+            transform: translateY(380px) translateZ(200px) rotateX(-35deg) rotateZ(var(--rz-offset)) translateX(var(--x-offset));
+        }
+    }
+
+    /* 2. 发给右方玩家 (平铺在倾斜的桌面上) */
+    @keyframes deal-to-right {
+        100% {
+            transform: translateX(380px) rotateZ(90deg) translateY(var(--y-offset)) translateZ(2px);
+        }
+    }
+
+    /* 3. 发给上方玩家 (平铺在倾斜的桌面上) */
+    @keyframes deal-to-top {
+        100% {
+            transform: translateY(-300px) rotateZ(180deg) translateX(calc(var(--x-offset) * -1)) translateZ(2px);
+        }
+    }
+
+    /* 4. 发给左方玩家 (平铺在倾斜的桌面上) */
+    @keyframes deal-to-left {
+        100% {
+            transform: translateX(-380px) rotateZ(-90deg) translateY(var(--y-offset)) translateZ(2px);
+        }
+    }
+
+
+    /* --- 动画应用和延迟 --- */
+    .scene .card:nth-child(4n+1) { animation-name: deal-to-bottom; }
+    .scene .card:nth-child(4n+2) { animation-name: deal-to-right; }
+    .scene .card:nth-child(4n+3) { animation-name: deal-to-top; }
+    .scene .card:nth-child(4n+4) { animation-name: deal-to-left; }
+
+    /* 设置每张牌的动画延迟和最终位置偏移量 */
+    .card:nth-child(1) { animation-delay: 0.1s; --x-offset: -80px; --rz-offset: -6deg; }
+    .card:nth-child(2) { animation-delay: 0.2s; --y-offset: -40px; }
+    .card:nth-child(3) { animation-delay: 0.3s; --x-offset: 60px; }
+    .card:child(4) { animation-delay: 0.4s; --y-offset: 40px; }
+    .card:nth-child(5) { animation-delay: 0.5s; --x-offset: -25px; --rz-offset: -2deg; }
+    .card:nth-child(6) { animation-delay: 0.6s; --y-offset: -20px; }
+    .card:nth-child(7) { animation-delay: 0.7s; --x-offset: 20px; }
+    .card:nth-child(8) { animation-delay: 0.8s; --y-offset: 20px; }
+    .card:nth-child(9) { animation-delay: 0.9s; --x-offset: 25px; --rz-offset: 2deg; }
+    .card:nth-child(10) { animation-delay: 1.0s; --y-offset: 0px; }
+    .card:nth-child(11) { animation-delay: 1.1s; --x-offset: -20px; }
+    .card:nth-child(12) { animation-delay: 1.2s; --x-offset: 80px; --rz-offset: 6deg; }
+</style>
+</head>
+<body>
+
+<div class="scene">
+    <div class="table">
+        <div class="deck">
+            <div class="card"></div> <div class="card"></div>
+            <div class="card"></div> <div class="card"></div>
+            <div class="card"></div> <div class="card"></div>
+            <div class="card"></div> <div class="card"></div>
+            <div class="card"></div> <div class="card"></div>
+            <div class="card"></div> <div class="card"></div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

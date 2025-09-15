@@ -1,0 +1,150 @@
+#!/usr/bin/expect -f
+
+set timeout 300
+
+puts "====================================="
+puts "Fixing Production Environment Issues"
+puts "====================================="
+
+spawn ssh work@coma.pw15.com
+expect "password:"
+send "T!T@n1130\r"
+
+expect -re "work@.*:~\\$"
+
+# Step 1: Fix Node.js version for PM2
+puts "\n1. Fixing Node.js version..."
+send "which node\r"
+expect -re "work@.*:~\\$"
+
+send "node --version\r"
+expect -re "work@.*:~\\$"
+
+# Kill PM2 and reinstall with correct Node version
+send "pm2 kill\r"
+expect -re "work@.*:~\\$"
+
+# Use nvm to switch to Node 20
+send "export NVM_DIR=\"\$HOME/.nvm\" && . \"\$NVM_DIR/nvm.sh\" && nvm use 20\r"
+expect -re "work@.*:~\\$"
+
+# Reinstall PM2 globally with Node 20
+send "npm install -g pm2@latest\r"
+expect -re "work@.*:~\\$"
+
+# Step 2: Setup MySQL database and user
+puts "\n2. Setting up MySQL database..."
+send "sudo mysql -e \"CREATE DATABASE IF NOT EXISTS card CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;\"\r"
+expect {
+    "password" {
+        send "T!T@n1130\r"
+        expect -re "work@.*:~\\$"
+    }
+    -re "work@.*:~\\$" {}
+}
+
+send "sudo mysql -e \"CREATE USER IF NOT EXISTS 'card'@'localhost' IDENTIFIED BY 'card123';\"\r"
+expect -re "work@.*:~\\$"
+
+send "sudo mysql -e \"GRANT ALL PRIVILEGES ON card.* TO 'card'@'localhost';\"\r"
+expect -re "work@.*:~\\$"
+
+send "sudo mysql -e \"FLUSH PRIVILEGES;\"\r"
+expect -re "work@.*:~\\$"
+
+# Test database connection
+send "mysql -ucard -pcard123 -e 'SHOW DATABASES;' 2>&1\r"
+expect -re "work@.*:~\\$"
+
+# Step 3: Update ecosystem.config.js to use Node 20
+puts "\n3. Updating PM2 config..."
+send "cd /home/work/www/coma\r"
+expect -re "work@.*:coma\\$"
+
+# Update ecosystem.config.js to explicitly use Node 20
+send "cat > ecosystem.config.js << 'EOF'\r"
+send "module.exports = {\r"
+send "  apps: \[\r"
+send "    {\r"
+send "      name: 'card-frontend',\r"
+send "      cwd: '/home/work/www/coma/card-game-frontend',\r"
+send "      script: 'npm',\r"
+send "      args: 'start',\r"
+send "      interpreter: '/home/work/.nvm/versions/node/v20.19.5/bin/node',\r"
+send "      env: {\r"
+send "        NODE_ENV: 'production',\r"
+send "        PORT: 3401\r"
+send "      }\r"
+send "    },\r"
+send "    {\r"
+send "      name: 'card-backend',\r"
+send "      cwd: '/home/work/www/coma/card-game-backend',\r"
+send "      script: 'npm',\r"
+send "      args: 'start',\r"
+send "      interpreter: '/home/work/.nvm/versions/node/v20.19.5/bin/node',\r"
+send "      env: {\r"
+send "        NODE_ENV: 'production',\r"
+send "        PORT: 3402,\r"
+send "        DB_HOST: 'localhost',\r"
+send "        DB_USER: 'card',\r"
+send "        DB_PASSWORD: 'card123',\r"
+send "        DB_NAME: 'card'\r"
+send "      }\r"
+send "    },\r"
+send "    {\r"
+send "      name: 'card-ws',\r"
+send "      cwd: '/home/work/www/coma/card-game-backend',\r"
+send "      script: 'npm',\r"
+send "      args: 'run websocket',\r"
+send "      interpreter: '/home/work/.nvm/versions/node/v20.19.5/bin/node',\r"
+send "      env: {\r"
+send "        NODE_ENV: 'production',\r"
+send "        PORT: 3403,\r"
+send "        DB_HOST: 'localhost',\r"
+send "        DB_USER: 'card',\r"
+send "        DB_PASSWORD: 'card123',\r"
+send "        DB_NAME: 'card'\r"
+send "      }\r"
+send "    }\r"
+send "  \]\r"
+send "};\r"
+send "EOF\r"
+expect -re "work@.*:coma\\$"
+
+# Step 4: Start PM2 with new config
+puts "\n4. Starting PM2 services..."
+send "export NVM_DIR=\"\$HOME/.nvm\" && . \"\$NVM_DIR/nvm.sh\" && nvm use 20 && pm2 start ecosystem.config.js\r"
+expect -re "work@.*:coma\\$"
+
+# Check status
+send "pm2 ls\r"
+expect -re "work@.*:coma\\$"
+
+# Save PM2 process list
+send "pm2 save\r"
+expect -re "work@.*:coma\\$"
+
+# Setup PM2 startup
+send "pm2 startup\r"
+expect -re "work@.*:coma\\$"
+
+# Step 5: Verify services
+puts "\n5. Verifying services..."
+send "sleep 10\r"
+expect -re "work@.*:coma\\$"
+
+send "pm2 ls\r"
+expect -re "work@.*:coma\\$"
+
+send "curl -I http://localhost:3401\r"
+expect -re "work@.*:coma\\$"
+
+send "curl -I http://localhost:3402\r"
+expect -re "work@.*:coma\\$"
+
+send "exit\r"
+expect eof
+
+puts "\n====================================="
+puts "Production fixes applied!"
+puts "====================================="

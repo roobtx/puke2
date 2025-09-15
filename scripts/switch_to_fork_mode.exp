@@ -1,0 +1,84 @@
+#!/usr/bin/expect -f
+
+set timeout 120
+
+spawn ssh work@coma.pw15.com
+expect "password:"
+send "T!T@n1130\r"
+
+expect -re "work@.*:~\\$"
+
+# Kill PM2
+send "pm2 kill\r"
+expect -re "work@.*:~\\$"
+
+# Update ecosystem.config.js to use fork mode
+send "cd /home/work/www/coma\r"
+expect -re "work@.*:coma\\$"
+
+send "cat > ecosystem.config.js << 'EOF'\r"
+send "module.exports = {\r"
+send "  apps: \[\r"
+send "    {\r"
+send "      name: 'card-frontend',\r"
+send "      cwd: '/home/work/www/coma/card-game-frontend',\r"
+send "      script: 'npm',\r"
+send "      args: 'start',\r"
+send "      exec_mode: 'fork',\r"
+send "      instances: 1,\r"
+send "      env: {\r"
+send "        NODE_ENV: 'production',\r"
+send "        PORT: 3401\r"
+send "      }\r"
+send "    },\r"
+send "    {\r"
+send "      name: 'card-backend',\r"
+send "      cwd: '/home/work/www/coma/card-game-backend',\r"
+send "      script: 'npm',\r"
+send "      args: 'start',\r"
+send "      exec_mode: 'fork',\r"
+send "      instances: 1,\r"
+send "      env: {\r"
+send "        NODE_ENV: 'production',\r"
+send "        PORT: 3402,\r"
+send "        DB_HOST: 'localhost',\r"
+send "        DB_USER: 'card',\r"
+send "        DB_PASSWORD: 'card123',\r"
+send "        DB_NAME: 'card'\r"
+send "      }\r"
+send "    },\r"
+send "    {\r"
+send "      name: 'card-ws',\r"
+send "      cwd: '/home/work/www/coma/card-game-backend',\r"
+send "      script: 'npm',\r"
+send "      args: 'run websocket',\r"
+send "      exec_mode: 'fork',\r"
+send "      instances: 1,\r"
+send "      env: {\r"
+send "        NODE_ENV: 'production',\r"
+send "        PORT: 3403,\r"
+send "        DB_HOST: 'localhost',\r"
+send "        DB_USER: 'card',\r"
+send "        DB_PASSWORD: 'card123',\r"
+send "        DB_NAME: 'card'\r"
+send "      }\r"
+send "    }\r"
+send "  \]\r"
+send "};\r"
+send "EOF\r"
+expect -re "work@.*:coma\\$"
+
+# Start PM2 with fork mode
+send "export NVM_DIR=\"\$HOME/.nvm\" && . \"\$NVM_DIR/nvm.sh\" && nvm use 20 && pm2 start ecosystem.config.js\r"
+expect -re "work@.*:coma\\$"
+
+send "pm2 save\r"
+expect -re "work@.*:coma\\$"
+
+send "pm2 ls\r"
+expect -re "work@.*:coma\\$"
+
+send "exit\r"
+expect eof
+
+puts "\nSwitched to fork mode!"

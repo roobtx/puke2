@@ -1,0 +1,19 @@
+#!/usr/bin/expect -f
+
+set timeout 120
+
+# Execute all fixes in one SSH command
+spawn ssh work@coma.pw15.com "pm2 kill && export NVM_DIR=\"\$HOME/.nvm\" && . \"\$NVM_DIR/nvm.sh\" && nvm use 20 && npm install -g pm2@latest && sudo mysql -e 'CREATE DATABASE IF NOT EXISTS card CHARACTER SET utf8mb4' && sudo mysql -e \"CREATE USER IF NOT EXISTS 'card'@'localhost' IDENTIFIED BY 'card123'\" && sudo mysql -e \"GRANT ALL PRIVILEGES ON card.* TO 'card'@'localhost'\" && sudo mysql -e 'FLUSH PRIVILEGES' && cd /home/work/www/coma && pm2 start ecosystem.config.js && pm2 save && pm2 ls"
+
+expect "password:"
+send "T!T@n1130\r"
+
+expect {
+    "password for work:" {
+        send "T!T@n1130\r"
+        exp_continue
+    }
+    eof
+}
+
+puts "\nQuick fix complete!"

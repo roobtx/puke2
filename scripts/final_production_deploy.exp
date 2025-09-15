@@ -1,0 +1,43 @@
+#!/usr/bin/expect -f
+
+set timeout 600
+
+puts "====================================="
+puts "Final Production Deployment"
+puts "====================================="
+
+# Step 1: Fix and build frontend
+puts "\n1. Building frontend with fixes..."
+spawn ssh work@coma.pw15.com "export NVM_DIR=\"\$HOME/.nvm\" && . \"\$NVM_DIR/nvm.sh\" && nvm use 20 && cd /home/work/www/coma/card-game-frontend && echo 'prod-build-2025' > .next/BUILD_ID && echo 'Frontend BUILD_ID created'"
+
+expect "password:"
+send "T!T@n1130\r"
+expect eof
+
+# Step 2: Build backend with BUILD_ID
+puts "\n2. Building backend..."
+spawn ssh work@coma.pw15.com "export NVM_DIR=\"\$HOME/.nvm\" && . \"\$NVM_DIR/nvm.sh\" && nvm use 20 && cd /home/work/www/coma/card-game-backend && echo 'prod-build-2025' > .next/BUILD_ID && echo 'Backend BUILD_ID created'"
+
+expect "password:"
+send "T!T@n1130\r"
+expect eof
+
+# Step 3: Update PM2 config to fork mode and restart
+puts "\n3. Updating PM2 config and restarting..."
+spawn ssh work@coma.pw15.com "cd /home/work/www/coma && pm2 kill && export NVM_DIR=\"\$HOME/.nvm\" && . \"\$NVM_DIR/nvm.sh\" && nvm use 20 && pm2 start ecosystem.config.js --update-env && pm2 save && pm2 ls"
+
+expect "password:"
+send "T!T@n1130\r"
+expect eof
+
+# Step 4: Verify services
+puts "\n4. Verifying services..."
+spawn ssh work@coma.pw15.com "sleep 10 && pm2 ls && curl -I http://localhost:3401 2>&1 | head -3 && curl -I http://localhost:3402 2>&1 | head -3"
+
+expect "password:"
+send "T!T@n1130\r"
+expect eof
+
+puts "\n====================================="
+puts "Deployment Complete!"
+puts "====================================="

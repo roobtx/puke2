@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WeChat Login</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+        }
+
+        .login-title {
+            font-size: 28px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 30px;
+        }
+
+        .login-subtitle {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+
+        .qr-container {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border: 2px dashed #e9ecef;
+        }
+
+        .qr-code {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto;
+            display: block;
+        }
+
+        .qr-loading {
+            width: 200px;
+            height: 200px;
+            background: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            border-radius: 10px;
+            color: #666;
+        }
+
+        .login-options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: #07c160;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #06a850;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #f8f9fa;
+            color: #333;
+            border: 2px solid #e9ecef;
+        }
+
+        .btn-secondary:hover {
+            background: #e9ecef;
+            transform: translateY(-2px);
+        }
+
+        .error-message {
+            color: #dc3545;
+            background: #f8d7da;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .success-message {
+            color: #155724;
+            background: #d4edda;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .wechat-hint {
+            font-size: 14px;
+            color: #999;
+            margin-top: 20px;
+        }
+
+        .loading-spinner {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #f3f3f3;
+            border-top: 2px solid #07c160;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            display: inline-block;
+            margin-right: 8px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 480px) {
+            .login-container {
+                padding: 30px 20px;
+            }
+
+            .qr-code, .qr-loading {
+                width: 160px;
+                height: 160px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <h1 class="login-title">WeChat Login</h1>
+        <p class="login-subtitle">Choose your preferred login method</p>
+
+        <div id="errorMessage" class="error-message"></div>
+        <div id="successMessage" class="success-message"></div>
+
+        <div class="qr-container" id="qrContainer" style="display: none;">
+            <div class="qr-loading" id="qrLoading">
+                <div class="loading-spinner"></div>
+                Loading QR Code...
+            </div>
+            <img class="qr-code" id="qrCode" style="display: none;" alt="WeChat Login QR Code">
+        </div>
+
+        <div class="login-options">
+            <button class="btn btn-secondary" id="showQrBtn">
+                Scan QR Code to Login
+            </button>
+
+            <a href="/api/auth/login" class="btn btn-primary">
+                Login with WeChat
+            </a>
+        </div>
+
+        <div class="wechat-hint">
+            <p><strong>QR Code:</strong> Scan with WeChat on your phone</p>
+            <p><strong>Direct Login:</strong> Works in WeChat browser</p>
+        </div>
+    </div>
+
+    <script>
+        let pollInterval;
+        let currentState = null;
+
+        function showError(message) {
+            const errorDiv = document.getElementById('errorMessage');
+            errorDiv.textContent = message;
+            errorDiv.style.display = 'block';
+            setTimeout(() => {
+                errorDiv.style.display = 'none';
+            }, 5000);
+        }
+
+        function showSuccess(message) {
+            const successDiv = document.getElementById('successMessage');
+            successDiv.textContent = message;
+            successDiv.style.display = 'block';
+        }
+
+        async function generateQRCode() {
+            try {
+                const qrContainer = document.getElementById('qrContainer');
+                const qrLoading = document.getElementById('qrLoading');
+                const qrCode = document.getElementById('qrCode');
+
+                qrContainer.style.display = 'block';
+                qrLoading.style.display = 'flex';
+                qrCode.style.display = 'none';
+
+                const response = await fetch('/api/auth/qr');
+                const data = await response.json();
+
+                if (data.success) {
+                    qrCode.src = data.qrCode;
+                    qrCode.style.display = 'block';
+                    qrLoading.style.display = 'none';
+                    currentState = data.state;
+                    startPolling();
+                } else {
+                    throw new Error(data.message || 'Failed to generate QR code');
+                }
+            } catch (error) {
+                console.error('Error generating QR code:', error);
+                showError('Failed to generate QR code. Please try again.');
+                document.getElementById('qrContainer').style.display = 'none';
+            }
+        }
+
+        function startPolling() {
+            if (pollInterval) {
+                clearInterval(pollInterval);
+            }
+
+            pollInterval = setInterval(async () => {
+                try {
+                    const response = await fetch(`/api/auth/poll/${currentState}`);
+                    const data = await response.json();
+
+                    if (data.success && data.authenticated) {
+                        clearInterval(pollInterval);
+                        showSuccess('Login successful! Redirecting...');
+                        setTimeout(() => {
+                            window.location.href = '/profile';
+                        }, 1000);
+                    }
+                } catch (error) {
+                    console.error('Polling error:', error);
+                }
+            }, 2000);
+
+            setTimeout(() => {
+                if (pollInterval) {
+                    clearInterval(pollInterval);
+                    showError('QR code expired. Please generate a new one.');
+                    document.getElementById('qrContainer').style.display = 'none';
+                }
+            }, 300000); // 5 minutes
+        }
+
+        async function checkAuthStatus() {
+            try {
+                const response = await fetch('/api/auth/status');
+                const data = await response.json();
+
+                if (data.success && data.authenticated) {
+                    window.location.href = '/profile';
+                }
+            } catch (error) {
+                console.error('Error checking auth status:', error);
+            }
+        }
+
+        document.getElementById('showQrBtn').addEventListener('click', generateQRCode);
+
+        // Check if user is already logged in
+        checkAuthStatus();
+
+        // Clean up polling on page unload
+        window.addEventListener('beforeunload', () => {
+            if (pollInterval) {
+                clearInterval(pollInterval);
+            }
+        });
+    </script>
+</body>
+</html>

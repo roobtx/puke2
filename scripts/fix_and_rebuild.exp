@@ -1,0 +1,31 @@
+#!/usr/bin/expect -f
+
+set timeout 1800
+
+# Upload fix script
+spawn scp /mnt/c/Puke2/scripts/fix_server_code.sh work@coma.pw15.com:/home/work/
+expect "password:"
+send "T!T@n1130\r"
+expect eof
+
+# Upload rebuild script
+spawn scp /mnt/c/Puke2/scripts/rebuild_and_restart.sh work@coma.pw15.com:/home/work/
+expect "password:"
+send "T!T@n1130\r"
+expect eof
+
+# Execute fix script
+spawn ssh work@coma.pw15.com "chmod +x /home/work/fix_server_code.sh && bash /home/work/fix_server_code.sh"
+expect "password:"
+send "T!T@n1130\r"
+expect eof
+
+# Execute rebuild script
+spawn ssh work@coma.pw15.com "chmod +x /home/work/rebuild_and_restart.sh && bash /home/work/rebuild_and_restart.sh"
+expect "password:"
+send "T!T@n1130\r"
+expect eof
+
+puts "\n==================================="
+puts "Fix and rebuild completed!"
+puts "==================================="

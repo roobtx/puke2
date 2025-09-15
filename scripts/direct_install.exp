@@ -1,0 +1,16 @@
+#!/usr/bin/expect -f
+set timeout 300
+
+# Direct command execution
+spawn ssh work@coma.pw15.com "curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash - && sudo apt-get install -y nodejs && sudo npm install -g pm2 && node --version && pm2 --version"
+
+expect "password:"
+send "T!T@n1130\r"
+
+expect {
+    "password for work:" {
+        send "T!T@n1130\r"
+        exp_continue
+    }
+    eof
+}

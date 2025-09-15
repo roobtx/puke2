@@ -1,0 +1,82 @@
+#!/usr/bin/expect -f
+
+set timeout 300
+spawn ssh work@coma.pw15.com
+
+expect "password:"
+send "T!T@n1130\r"
+
+# Wait for prompt
+expect "$ "
+
+# Install Node.js and PM2
+send "curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -\r"
+expect {
+    "password for work:" {
+        send "T!T@n1130\r"
+        exp_continue
+    }
+    "$ " {}
+}
+
+send "sudo apt-get install -y nodejs\r"
+expect {
+    "password for work:" {
+        send "T!T@n1130\r"
+        exp_continue
+    }
+    "$ " {}
+}
+
+send "sudo npm install -g pm2\r"
+expect "$ "
+
+# Navigate to project directory
+send "cd /home/work/www/coma\r"
+expect "$ "
+
+# Install dependencies
+send "cd card-game-frontend && npm install\r"
+expect "$ "
+
+send "npm run build\r"
+expect "$ "
+
+send "cd ../card-game-backend && npm install\r"
+expect "$ "
+
+send "npm run build\r"
+expect "$ "
+
+# Start PM2
+send "cd /home/work/www/coma\r"
+expect "$ "
+
+send "pm2 start ecosystem.config.js\r"
+expect "$ "
+
+send "pm2 save\r"
+expect "$ "
+
+send "pm2 startup systemd\r"
+expect {
+    "sudo env" {
+        send "sudo env PATH=\$PATH:/usr/bin /usr/lib/node_modules/pm2/bin/pm2 startup systemd -u work --hp /home/work\r"
+        expect {
+            "password for work:" {
+                send "T!T@n1130\r"
+                exp_continue
+            }
+            "$ " {}
+        }
+    }
+    "$ " {}
+}
+
+send "pm2 ls\r"
+expect "$ "
+
+send "exit\r"
+expect eof
+
+puts "\nDeployment completed!"
